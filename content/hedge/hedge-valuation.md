@@ -1,6 +1,6 @@
 <div class="case-box">
 <div class="case-title">案例要素</div>
-<dl class="case-grid"><div><dt>套期工具</dt><dd>FR007 利率互换</dd></div><div><dt>被套期项目</dt><dd>国开债 250203</dd></div><div><dt>估值日</dt><dd>2026-10-20</dd></div><div><dt>互换到期日</dt><dd>2027-03-29</dd></div><div><dt>债券原始到期日</dt><dd>2030-01-06</dd></div><div><dt>套期场景</dt><dd>错期套期（到期日不一致）</dd></div><div><dt>核心处理</dt><dd>信用点差剥离，构造虚拟券</dd></div><div><dt>贴现曲线</dt><dd>与互换一致（FR007）</dd></div></dl>
+<dl class="case-grid"><div><dt>套期工具</dt><dd>FR007 利率互换</dd></div><div><dt>被套期项目</dt><dd>国开债-250203</dd></div><div><dt>估值日</dt><dd>2026-10-20</dd></div><div><dt>互换到期日</dt><dd>2027-03-29</dd></div><div><dt>债券原始到期日</dt><dd>2030-01-06</dd></div><div><dt>套期场景</dt><dd>错期套期（到期日不一致）</dd></div><div><dt>核心处理</dt><dd>信用点差剥离，构造虚拟券</dd></div><div><dt>贴现曲线</dt><dd>与互换一致（FR007）</dd></div></dl>
 </div>
 
 <div class="lead-block">套期估值的核心在于剥离被套期债券中的信用风险，构造一张仅含利率风险的虚拟券，使其得以与纯利率工具置于同一尺度下比较。具体做法为：先计算利率互换浮动端现值，再反解虚拟券票面利率，使虚拟券现值与该金额相等，解得的差额即为信用点差。此后被套期项目以虚拟券形式参与估值：票面利率等于原始票面利率减去信用点差，到期日调整为与互换一致，贴现采用互换曲线而非中债曲线。</div>
