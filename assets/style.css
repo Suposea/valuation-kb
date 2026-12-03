@@ -809,11 +809,28 @@ body.ai-open .doc-toc { display: none !important; }
   color: var(--ink-3);
 }
 
-/* 三线表：按内容自适应宽度，末列数字右对齐便于比对 */
-.doc table { width: auto; max-width: 100%; }
-.doc table td:first-child { white-space: nowrap; }
+/* 三线表：占满版心，允许内容换行，杜绝横向溢出 */
+.doc table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed;
+}
+.doc table th, .doc table td {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
+}
+/* 三列表格（符号约定）：符号 / 含义 / 取值 = 20% / 52% / 28% */
+.doc table:has(> thead > tr > th:nth-child(3):last-child) > thead > tr > th:nth-child(1),
+.doc table:has(> thead > tr > th:nth-child(3):last-child) > tbody > tr > td:nth-child(1) { width: 20%; }
+.doc table:has(> thead > tr > th:nth-child(3):last-child) > thead > tr > th:nth-child(2),
+.doc table:has(> thead > tr > th:nth-child(3):last-child) > tbody > tr > td:nth-child(2) { width: 52%; }
+.doc table:has(> thead > tr > th:nth-child(3):last-child) > thead > tr > th:nth-child(3),
+.doc table:has(> thead > tr > th:nth-child(3):last-child) > tbody > tr > td:nth-child(3) { width: 28%; }
+/* 末列数字右对齐便于比对 */
 .doc table th:last-child,
-.doc table td:last-child { text-align: right; padding-right: 4px; }
+.doc table td:last-child { text-align: right; padding-right: 6px; }
 
 /* ───────── 版心宽度适配 ───────── */
 :root { --doc-max: 980px; }
