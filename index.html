@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>估值知识库 · 债券与利率衍生品</title>
+<meta name="description" content="债券与利率衍生品估值方法学知识库：曲线构建、债券、利率互换、债券远期、套期。">
+<script>
+/* 托管平台要求静态资源附带 sharecode，此处统一计算并动态注入，本地预览时为空 */
+(function () {
+  var sc = new URLSearchParams(location.search).get('sharecode');
+  window.__SC = sc ? ('?sharecode=' + sc) : '';
+  ['assets/vendor/katex/katex.min.css', 'assets/style.css'].forEach(function (h) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = h + window.__SC;
+    document.head.appendChild(l);
+  });
+})();
+</script>
+</head>
+<body>
+
+<!-- ── 顶栏 ── -->
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="目录">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+
+  <a class="brand" href="#/">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 19V9M9.5 19V5M15 19v-7M20.5 19v-4" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong>估值知识库</strong>
+      <em>债券与利率衍生品</em>
+    </span>
+  </a>
+
+  <div class="search-wrap">
+    <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="searchInput" type="search" placeholder="搜索公式、指标、品种…  ⌘K" autocomplete="off">
+  </div>
+
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">
+      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
+    <button class="ai-toggle" id="aiToggle">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"
+        stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>AI 答疑</span>
+    </button>
+  </div>
+</header>
+
+<!-- ── 主区 ── -->
+<div class="layout">
+
+  <!-- 侧栏 -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <span class="dot"></span>
+      <span id="docCount">—</span>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- 正文 -->
+  <main class="main" id="main">
+    <article class="doc" id="doc"></article>
+    <footer class="doc-foot" id="docFoot"></footer>
+  </main>
+
+  <!-- AI 面板 -->
+  <aside class="ai-panel" id="aiPanel">
+    <div class="ai-head">
+      <div class="ai-title">
+        <span class="ai-dot"></span>
+        <strong>AI 答疑</strong>
+      </div>
+      <div class="ai-head-actions">
+        <button class="icon-btn sm" id="aiSettingsBtn" title="配置">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg>
+        </button>
+        <button class="icon-btn sm" id="aiCloseBtn" title="收起">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ai-body" id="aiBody">
+      <div class="ai-empty" id="aiEmpty">
+        <div class="ai-empty-ico">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"
+            stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <p>关于当前文档的任何问题，可以问我</p>
+        <div class="ai-suggests">
+          <button class="chip">这篇的核心公式是什么？</button>
+          <button class="chip">DV01 的算法口径是怎样的？</button>
+          <button class="chip">用一句话解释市场校正 Spread</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="ai-input" id="aiForm">
+      <textarea id="aiInput" rows="1" placeholder="输入问题…  Enter 发送"></textarea>
+      <button type="submit" id="aiSend" title="发送">
+        <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 8 6 8-16-8z"/></svg>
+      </button>
+    </form>
+  </aside>
+
+</div>
+
+<!-- ── 设置弹窗 ── -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>AI 答疑配置</h3>
+      <button class="icon-btn sm" id="modalClose">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="hint">配置仅保存在本机浏览器，不会上传。可选「直连」或「代理」两种方式。</p>
+
+      <label class="field">
+        <span>接入方式</span>
+        <select id="cfgMode">
+          <option value="direct">直连 DashScope（浏览器直接调用）</option>
+          <option value="proxy">代理地址（推荐，Key 不暴露）</option>
+        </select>
+      </label>
+
+      <label class="field" id="rowKey">
+        <span>API Key（千问 / DashScope）</span>
+        <input id="cfgKey" type="password" placeholder="sk-…">
+      </label>
+
+      <label class="field" id="rowUrl" hidden>
+        <span>代理地址</span>
+        <input id="cfgUrl" type="url" placeholder="https://your-proxy.example.com/chat">
+      </label>
+
+      <label class="field">
+        <span>模型</span>
+        <input id="cfgModel" type="text" placeholder="qwen-plus">
+      </label>
+
+      <div class="modal-foot">
+        <button class="btn ghost" id="cfgClear">清除</button>
+        <button class="btn primary" id="cfgSave">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 按顺序加载依赖（附带 sharecode），保证 marked/KaTeX 先于 app.js 就绪 */
+(function () {
+  var q = window.__SC || '';
+  var files = [
+    'assets/vendor/marked.min.js',
+    'assets/vendor/katex/katex.min.js',
+    'assets/catalog.js',
+    'assets/app.js'
+  ];
+  (function next(i) {
+    if (i >= files.length) return;
+    var s = document.createElement('script');
+    s.src = files[i] + q;
+    s.onload = s.onerror = function () { next(i + 1); };
+    document.body.appendChild(s);
+  })(0);
+})();
+</script>
+</body>
+</html>
