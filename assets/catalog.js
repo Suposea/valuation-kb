@@ -15,7 +15,7 @@ const CATALOG = [
         slug: 'curve/bootstrapping',
         title: '债券曲线拔靴',
         sub: 'Bond Bootstrapping',
-        desc: '由到期收益率曲线推导即期利率曲线',
+        desc: '由到期收益率推导即期利率曲线',
         tags: ['拔靴', '即期曲线', '到期转即期']
       }
     ]
@@ -30,21 +30,21 @@ const CATALOG = [
         slug: 'bond/bond-fixed',
         title: '固息债',
         sub: 'Fixed-Rate Bond',
-        desc: '市场校正、NPV、DV01-zero / PAR、CS01 全链路',
+        desc: '市场校正利差求解与三类风险口径',
         tags: ['固息债', 'NPV', 'DV01', 'CS01', '市场校正']
       },
       {
         slug: 'bond/bond-floating',
         title: '浮息债',
         sub: 'Floating-Rate Bond',
-        desc: '定盘与远期预估、二维风险拆分',
+        desc: '票息确定与二维风险拆分',
         tags: ['浮息债', 'LPR', '重设', 'forward DV01']
       },
       {
         slug: 'bond/bond-option',
         title: '含权债',
         sub: 'Callable Bond',
-        desc: '行权设定、价格类型取值、按行权日重构现金流',
+        desc: '行权判断与现金流终点重构',
         tags: ['含权债', '行权设定', '推荐价', '到期价']
       }
     ]
@@ -57,9 +57,9 @@ const CATALOG = [
     items: [
       {
         slug: 'irs/irs-valuation',
-        title: 'IRS 估值与 DV01',
+        title: 'IRS 估值',
         sub: 'IRS Valuation',
-        desc: '固定端与浮动端定价、中心差分风险计量',
+        desc: '两端现金流定价与中心差分计量',
         tags: ['IRS', 'FR007', 'SHIBOR3M', 'DV01']
       }
     ]
@@ -74,7 +74,7 @@ const CATALOG = [
         slug: 'fwd/bond-forward',
         title: '债券远期估值',
         sub: 'Forward Valuation',
-        desc: '远期交割价、折现与风险计量',
+        desc: '现金持有法定价与交割价比较',
         tags: ['债券远期', '远期价', 'DV01']
       }
     ]
@@ -87,9 +87,9 @@ const CATALOG = [
     items: [
       {
         slug: 'hedge/hedge-valuation',
-        title: '套期估值与信用点差剥离',
+        title: '套期估值',
         sub: 'Hedge Valuation',
-        desc: 'IRS 套期工具、被套期项目虚拟券、Brent 法求信用点差',
+        desc: '信用点差剥离与虚拟券构造',
         tags: ['套期', '虚拟券', '信用点差', 'Brent', '错期']
       }
     ]
