@@ -105,6 +105,8 @@ function markActive(slug) {
 /* ───────── 首页 ───────── */
 function renderHome() {
   markActive(null);
+  const toc = $('#docToc');
+  if (toc) toc.style.display = 'none';
   const cards = CATALOG.map(g => `
     <a class="card" href="#/${g.items[0].slug}">
       <span class="ico">${ICONS[g.icon] || ICONS.bond}</span>
@@ -169,10 +171,10 @@ async function renderDoc(slug) {
       </div>
       <div class="doc-body">${body}</div>`;
 
-    // 目录内锚点
-    $$('.doc-body h2, .doc-body h3').forEach((h, i) => {
-      h.id = 'sec' + i;
-    });
+    // 目录内锚点 + 右侧文内大纲
+    const heads = $$('.doc-body h2, .doc-body h3');
+    heads.forEach((h, i) => { h.id = 'sec' + i; });
+    buildTOC(heads);
 
     // 上下篇
     const idx = INDEX.findIndex(i => i.slug === slug);
@@ -192,6 +194,48 @@ async function renderDoc(slug) {
   } catch (e) {
     $('#doc').innerHTML = `<p style="color:var(--accent)">内容加载失败：${e.message}</p>`;
   }
+}
+
+/* ───────── 文内大纲 ───────── */
+function buildTOC(heads) {
+  let el = $('#docToc');
+  if (!el) {
+    el = document.createElement('nav');
+    el.className = 'doc-toc';
+    el.id = 'docToc';
+    el.innerHTML = '<div class="toc-title">On this page</div>';
+    document.body.appendChild(el);
+  }
+  el.querySelectorAll('a').forEach(a => a.remove());
+  if (!heads.length) { el.style.display = 'none'; return; }
+  el.style.display = '';
+
+  heads.forEach(h => {
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    if (h.tagName === 'H3') a.className = 'lv3';
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const y = h.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+    el.appendChild(a);
+  });
+
+  // 滚动高亮
+  if (window.__tocScroll) window.removeEventListener('scroll', window.__tocScroll);
+  window.__tocScroll = () => {
+    let cur = null;
+    heads.forEach(h => {
+      if (h.getBoundingClientRect().top < 140) cur = h.id;
+    });
+    el.querySelectorAll('a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  };
+  window.addEventListener('scroll', window.__tocScroll, { passive: true });
+  window.__tocScroll();
 }
 
 /* ───────── 路由 ───────── */

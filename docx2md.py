@@ -241,6 +241,39 @@ def omml(el):
 
 
 # ═══════════════ 段落 → Markdown ═══════════════
+def para_ordered_text(p_el):
+    """按 XML 顺序把 run 文字与行内公式交错拼起来，保持原句读顺序。
+
+    之前把段落里所有 oMath 追加到末尾，会把
+    「复利因子 <公式>，远端全价 <公式>。」变成「复利因子 ，远端全价 。<公式><公式>」。
+    """
+    out = []
+
+    def walk(el):
+        for ch in el:
+            tag = ch.tag
+            if tag == M + 'oMath':
+                tex = omml(ch).strip()
+                if tex:
+                    out.append(' $%s$ ' % tex)
+            elif tag == M + 'oMathPara':
+                continue          # 独立公式段在调用方处理
+            elif tag == W + 't':
+                out.append(ch.text or '')
+            elif tag in (W + 'delText',):
+                continue
+            else:
+                walk(ch)
+
+    walk(p_el)
+    s = ''.join(out)
+    # 公式两侧多余空格收敛
+    s = re.sub(r'\s*\$\s+', ' $', s)
+    s = re.sub(r'\s+\$\s*', '$ ', s)
+    s = re.sub(r' {2,}', ' ', s)
+    return s
+
+
 def para_to_md(p):
     """把段落转成 markdown 行（含行内公式）。"""
     out = []
@@ -290,14 +323,8 @@ def convert(src, out_md, title=None):
                             lines.append('$$')
                             lines.append('')
                 continue
-            # 行内公式
-            oms = child.findall('.//' + M + 'oMath')
-            txt = ''.join(t.text or '' for t in child.iter(W + 't'))
-            if oms:
-                for om in oms:
-                    tex = omml(om).strip()
-                    if tex:
-                        txt += ' $%s$' % tex
+            # 行内公式：必须按 XML 原始顺序与文字交错，不能追加到段尾
+            txt = para_ordered_text(child)
             txt = txt.strip()
             if not txt:
                 continue

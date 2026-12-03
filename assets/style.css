@@ -607,3 +607,108 @@ body.ai-open .main { margin-right: var(--ai-w); }
   .main { margin: 0; padding: 0; }
   .doc { box-shadow: none; border: 0; padding: 0; max-width: none; }
 }
+
+/* ═══════════════════════════════════════════════
+   专业文档增强：要点卡 / 文内大纲 / 横线表
+   ═══════════════════════════════════════════════ */
+
+/* 要点卡（导语 blockquote 升级） */
+.doc-body blockquote {
+  position: relative;
+  margin: 0 0 30px; padding: 18px 22px 16px;
+  background: color-mix(in srgb, var(--brand) 5%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, var(--line));
+  border-left: 3px solid var(--brand);
+  border-radius: 0 10px 10px 0;
+}
+.doc-body blockquote::before {
+  content: 'KEY TAKEAWAYS';
+  display: block;
+  font-size: 9.5px; letter-spacing: 1.6px; font-weight: 700;
+  color: var(--brand); opacity: .75;
+  margin-bottom: 8px;
+}
+.doc-body blockquote p {
+  margin: 6px 0; font-size: 13.8px; line-height: 1.82;
+  color: var(--ink-2);
+}
+.doc-body blockquote p strong { color: var(--ink); }
+
+/* 表格：咨询报告横线风（去竖线，弱化边框） */
+.doc table {
+  border: 0; border-collapse: collapse;
+  margin: 22px 0; font-size: 13px;
+}
+.doc thead th {
+  background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--ink-3);
+  padding: 8px 14px 8px 2px;
+  font-size: 12px; font-weight: 700; letter-spacing: .3px;
+  color: var(--ink); text-align: left;
+}
+.doc tbody td {
+  border: 0; border-bottom: 1px solid var(--line);
+  padding: 9px 14px 9px 2px;
+  background: transparent !important;
+}
+.doc tbody tr:nth-child(even) { background: transparent; }
+.doc tbody tr:hover td { background: color-mix(in srgb, var(--brand) 4%, transparent); }
+.doc thead th:first-child, .doc tbody td:first-child { padding-left: 6px; }
+
+/* 文内大纲（右侧 sticky） */
+.doc-toc {
+  display: none;
+  position: fixed;
+  top: calc(var(--topbar-h) + 40px);
+  width: 190px;
+  max-height: calc(100vh - var(--topbar-h) - 100px);
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: none;
+}
+.doc-toc::-webkit-scrollbar { display: none; }
+body.ai-open .doc-toc { display: none !important; }
+
+/* 仅当视口足够宽时才显示大纲，避免与正文重叠 */
+@media (min-width: 1520px) {
+  .doc-toc { display: block; }
+}
+
+.doc-toc .toc-title {
+  font-size: 10px; letter-spacing: 1.4px; font-weight: 700;
+  color: var(--ink-3); text-transform: uppercase;
+  padding: 0 0 10px 10px;
+}
+.doc-toc a {
+  display: block; padding: 5px 10px;
+  font-size: 12.2px; line-height: 1.5;
+  color: var(--ink-3); text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: .15s;
+}
+.doc-toc a:hover { color: var(--ink); }
+.doc-toc a.lv3 { padding-left: 22px; font-size: 11.8px; }
+.doc-toc a.active {
+  color: var(--brand); border-left-color: var(--brand);
+  font-weight: 600; background: color-mix(in srgb, var(--brand) 4%, transparent);
+}
+
+/* 章节序号弱化（咨询报告常见） */
+.doc-body h2 { font-weight: 700; }
+
+/* 表格最终覆盖：横线风（咨询报告式，无竖线） */
+.doc table,
+.doc table tbody,
+.doc table thead { border: 0 !important; border-radius: 0 !important; overflow: visible !important; }
+.doc table { border-collapse: collapse !important; border-spacing: 0 !important; }
+.doc table thead th {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1.5px solid var(--ink-3) !important;
+  border-radius: 0 !important;
+}
+.doc table tbody td {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
