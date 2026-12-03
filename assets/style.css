@@ -808,3 +808,9 @@ body.ai-open .doc-toc { display: none !important; }
   margin: 2px 0; font-size: 12px; line-height: 1.65;
   color: var(--ink-3);
 }
+
+/* 三线表：按内容自适应宽度，末列数字右对齐便于比对 */
+.doc table { width: auto; max-width: 100%; }
+.doc table td:first-child { white-space: nowrap; }
+.doc table th:last-child,
+.doc table td:last-child { text-align: right; padding-right: 4px; }
