@@ -151,17 +151,8 @@ async function renderDoc(slug) {
     // 去掉首个 H1（用统一标题替代表达）
     md = md.replace(/^#\s+.*\n+/, '');
 
-    let body = renderMarkdown(md);
-    // 首个 h2 之前的散段落 → 文档来源元信息（弱化显示，避免与正文标题抢视觉）
-    const h2i = body.indexOf('<h2');
-    if (h2i > 0) {
-      const head = body.slice(0, h2i);
-      const tail = body.slice(h2i);
-      const paras = head.match(/<p>[\s\S]*?<\/p>/g) || [];
-      if (paras.length) {
-        body = `<div class="doc-meta">${paras.join('')}</div>` + tail;
-      }
-    }
+    // 元信息块（.doc-meta）现在由内容侧直接控制，这里只做渲染
+    const body = renderMarkdown(md);
 
     $('#doc').innerHTML = `
       <div class="hero" style="margin-bottom:18px">

@@ -712,3 +712,99 @@ body.ai-open .doc-toc { display: none !important; }
   border: 0 !important;
   border-bottom: 1px solid var(--line) !important;
 }
+
+/* ═══════════════════════════════════════════════
+   导语块 + 框架图（咨询报告式信息设计）
+   ═══════════════════════════════════════════════ */
+
+/* 去掉早前的 KEY TAKEAWAYS 标签 */
+.doc-body blockquote::before { content: none !important; display: none !important; }
+
+/* 导语：克制的引言块，无标签 */
+.lead-block {
+  margin: 4px 0 26px;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid color-mix(in srgb, var(--brand) 40%, var(--line));
+  font-size: 15px;
+  line-height: 1.92;
+  color: var(--ink-2);
+}
+
+/* 框架图：横向链路 */
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 26px 0 34px;
+  flex-wrap: nowrap;
+}
+.flow .node {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 13px 12px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  text-align: center;
+  transition: .18s;
+}
+.flow .node b {
+  display: block;
+  font-size: 12.8px; font-weight: 650; color: var(--ink);
+  line-height: 1.4; letter-spacing: .1px;
+}
+.flow .node span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px; line-height: 1.5; color: var(--ink-3);
+}
+.flow .node.accent {
+  background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+  border-color: color-mix(in srgb, var(--brand) 22%, var(--line));
+}
+.flow .node.accent b { color: var(--brand); }
+.flow .node:hover { border-color: var(--brand-line); }
+
+.flow .link {
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.flow .link::before {
+  content: '';
+  width: 100%; height: 1px;
+  background: var(--line);
+}
+.flow .link::after {
+  content: '';
+  position: absolute;
+  right: 6px; top: 50%;
+  width: 6px; height: 6px;
+  border-top: 1.2px solid var(--ink-3);
+  border-right: 1.2px solid var(--ink-3);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* 窄屏：纵向堆叠 */
+@media (max-width: 760px) {
+  .flow { flex-direction: column; }
+  .flow .link { flex: 0 0 22px; }
+  .flow .link::before { width: 1px; height: 100%; }
+  .flow .link::after {
+    right: auto; top: auto; bottom: 3px; left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
+/* 文档来源信息（弱化） */
+.doc-meta {
+  margin: 0 0 20px; padding: 11px 16px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+.doc-meta p {
+  margin: 2px 0; font-size: 12px; line-height: 1.65;
+  color: var(--ink-3);
+}
