@@ -1,24 +1,25 @@
-<div class="doc-meta">
-<p>案例：国开债 250203（附息固息，票面 1.27%，2025-01-06 起息，2030-01-06 到期）</p>
-<p>估值日：2026-07-27　计息基准：ACT/ACT　付息频率：每年一次</p>
+<div class="case-box">
+<div class="case-title">案例要素</div>
+<dl class="case-grid"><div><dt>标的品种</dt><dd>国开债 250203（附息固息）</dd></div><div><dt>票面利率</dt><dd>1.27%</dd></div><div><dt>起息日</dt><dd>2025-01-06</dd></div><div><dt>到期日</dt><dd>2030-01-06</dd></div><div><dt>估值日</dt><dd>2026-07-27</dd></div><div><dt>计息基准</dt><dd>ACT/ACT</dd></div><div><dt>付息频率</dt><dd>每年一次</dd></div><div><dt>价格来源</dt><dd>中债估值（市场价格校正）</dd></div></dl>
 </div>
 
 <div class="lead-block">固息债估值采用现金流贴现法：将存续期内各期票息与到期本金，按对应期限的零息利率贴现至估值日，求和即为理论价格。定价的关键在于贴现曲线的选取——中债提供的是市场价格，模型计算的是理论价格，二者的差异通过市场校正利差（Calibration Spread）消化。利差一经反解确定，后续估值与风险计量均建立在该条校正曲线上。风险指标按三种口径分别计量：整条无风险曲线平行移动、单点移动市场报价后重新拔靴、以及仅移动校正利差。三者对应的风险来源不同，不具备相互替代性。</div>
+
 <div class="flow"><div class="node"><b>中债市场价</b><span>外部给定的价格</span></div><div class="link"></div><div class="node"><b>反解校正利差</b><span>令理论价 = 市场价</span></div><div class="link"></div><div class="node"><b>校正后曲线</b><span>用于全部后续计量</span></div><div class="link"></div><div class="node accent"><b>NPV / DV01 / CS01</b><span>三个口径分别度量</span></div></div>
 
 ## 一、符号约定
 
 | 符号 | 含义 | 本例取值 |
 | --- | --- | --- |
-| t₀ | 估值日 | — |
-| tᵢ | 第 i 期现金流日（年化时间） | — |
-| cᵢ | 第 i 期现金流（前 3 期 = 票息 1.27，第 4 期 = 票息 + 本金 = 101.27） | — |
-| r\_d(t) | 无风险曲线在 t 期限的零息折现率（年化，连续复利） | — |
-| S\_d | 校正利差（Calibration Spread，常数；本例 ≈ −17.35 bps） | — |
-| P\_market | 市场价格（中债估值或自定义价格，反算 Spread 的目标价） | — |
-| τᵢ | 第 i 期现金流日到估值日的年化时间（ACT/ACT 下 = 天数 / 实际年天数） | — |
-| DF(t) = exp(−r\_d·t) | 折现因子（Zero rate convention，连续复利） | — |
-| 1bp | 0.0001（万分之一） | — |
+| t₀ | 估值日 | 2026-07-27 |
+| tᵢ | 第 i 期现金流日（年化时间） | 2027/2028/2029/2030-01-06 |
+| cᵢ | 第 i 期现金流（前 3 期 = 票息 1.27，第 4 期 = 票息 + 本金 = 101.27） | 1.27（前三期）/ 101.27（末期） |
+| r\_d(t) | 无风险曲线在 t 期限的零息折现率（年化，连续复利） | 见曲线表 |
+| S\_d | 校正利差（Calibration Spread，常数；本例 ≈ −17.35 bps） | ≈ −17.35 bp |
+| P\_market | 市场价格（中债估值或自定义价格，反算 Spread 的目标价） | 见案例 |
+| τᵢ | 第 i 期现金流日到估值日的年化时间（ACT/ACT 下 = 天数 / 实际年天数） | 天数 / 实际年天数 |
+| DF(t) = exp(−r\_d·t) | 折现因子（Zero rate convention，连续复利） | 按公式计算 |
+| 1bp | 0.0001（万分之一） | 0.0001 |
 
 ## 二、市场校正方法论（Calibration Spread）
 

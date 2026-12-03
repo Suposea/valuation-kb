@@ -1,6 +1,6 @@
-<div class="doc-meta">
-<p>案例：国开债 250213（LPR 1Y 浮息，3M 重设，票面按 LPR 加基点确定）</p>
-<p>起息日：2025-01-03　到期日：2028-01-03　估值日：2026-09-16</p>
+<div class="case-box">
+<div class="case-title">案例要素</div>
+<dl class="case-grid"><div><dt>标的品种</dt><dd>国开债 250213（LPR 1Y 浮息）</dd></div><div><dt>重设频率</dt><dd>3M</dd></div><div><dt>起息日</dt><dd>2025-01-03</dd></div><div><dt>到期日</dt><dd>2028-01-03</dd></div><div><dt>估值日</dt><dd>2026-09-16</dd></div><div><dt>计息基准</dt><dd>ACT/ACT</dd></div><div><dt>付息频率</dt><dd>每年 4 次</dd></div><div><dt>票面构成</dt><dd>LPR 1Y + 基本利差</dd></div></dl>
 </div>
 
 <div class="lead-block">浮息债与固息债采用同一套定价框架，市场校正与贴现逻辑完全一致，差异集中于两方面：票息的确定方式，以及风险维度的划分。已定盘的计息区间适用定盘利率，未定盘区间依据远期利率曲线推算，两类区间不可混同处理。由于浮息债同时受参考利率曲线与贴现曲线影响，其基点价值须按两条曲线分别计量，不可简单相加。</div>
@@ -138,12 +138,8 @@ $$
 
 所有差异均在 1e−08 量级以内（绝大多数 < 1e−11），浮息债估值方法论与系统实现一致，验证通过。
 
-<div class="doc-meta">
-<p>案例：国开债 250213（LPR 1Y 浮息，3M 重设，票面按 LPR 加基点确定）</p>
-<p>起息日：2025-01-03　到期日：2028-01-03　估值日：2026-09-16</p>
-</div>
-
 <div class="lead-block">浮息债与固息债采用同一套定价框架，市场校正与贴现逻辑完全一致，差异集中于两方面：票息的确定方式，以及风险维度的划分。已定盘的计息区间适用定盘利率，未定盘区间依据远期利率曲线推算，两类区间不可混同处理。由于浮息债同时受参考利率曲线与贴现曲线影响，其基点价值须按两条曲线分别计量，不可简单相加。</div>
+
 <div class="flow"><div class="node"><b>票息确定</b><span>已定盘用定盘价，未定盘用远期</span></div><div class="link"></div><div class="node"><b>现金流生成</b><span>按计息区间逐期展开</span></div><div class="link"></div><div class="node"><b>两条曲线贴现</b><span>参考利率曲线 + 贴现曲线</span></div><div class="link"></div><div class="node accent"><b>二维风险</b><span>基点价值按曲线分别计量</span></div></div>
 
 ## 常见误区
