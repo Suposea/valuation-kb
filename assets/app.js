@@ -237,27 +237,90 @@ function route() {
   closeSidebar();
 }
 
+/* ───────── 全文索引（启动后异步构建，用于搜索） ───────── */
+let FULLTEXT = [];
+
+function mdToPlain(md) {
+  return md
+    .replace(/<div[\s\S]*?<\/div>/g, ' ')        // HTML 块（框架图 / 元信息）
+    .replace(/\$\$[\s\S]*?\$\$/g, ' ')           // 独立公式
+    .replace(/\$[^$\n]+\$/g, ' ')                // 行内公式
+    .replace(/^#{1,6}\s*/gm, ' ')                // 标题符号
+    .replace(/[>*`|]/g, ' ')
+    .replace(/\\_/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function buildFulltext() {
+  const qs = window.__SC || '';
+  const sep = qs ? '&' : '?';
+  const out = [];
+  for (const it of INDEX) {
+    try {
+      const r = await fetch(`content/${it.slug}.md${qs}${sep}t=${Date.now()}`);
+      const md = await r.text();
+      out.push({ ...it, plain: mdToPlain(md) });
+    } catch (e) {
+      out.push({ ...it, plain: '' });
+    }
+  }
+  FULLTEXT = out;
+}
+
 /* ───────── 搜索 ───────── */
-function doSearch(q) {
-  q = q.trim().toLowerCase();
+function doSearch(raw) {
+  const q = raw.trim();
   if (!q) { route(); return; }
-  const hits = INDEX.filter(i =>
-    (i.title + i.sub + i.desc + (i.tags || []).join('')).toLowerCase().includes(q));
+  const lower = q.toLowerCase();
+
+  const pool = FULLTEXT.length ? FULLTEXT : INDEX;
+  const hits = [];
+  for (const it of pool) {
+    const meta = [it.title, it.sub, it.desc, (it.tags || []).join(' ')]
+      .filter(Boolean).join(' ').toLowerCase();
+    const body = (it.plain || '').toLowerCase();
+    const inMeta = meta.includes(lower);
+    const pos = body.indexOf(lower);
+    if (!inMeta && pos < 0) continue;
+
+    let snippet = it.desc || '';
+    if (pos >= 0) {
+      const s = Math.max(0, pos - 36);
+      snippet = (s > 0 ? '…' : '') +
+        (it.plain || '').slice(s, pos + 90).trim() + '…';
+    }
+    hits.push({ ...it, snippet, score: inMeta ? 2 : 1, pos });
+  }
+  hits.sort((a, b) => b.score - a.score || (a.pos - b.pos));
 
   markActive(null);
+  const hl = s => escapeHtml(s || '').replace(
+    new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'),
+    '<mark>$1</mark>');
+
   if (!hits.length) {
-    $('#doc').innerHTML = `<h1>搜索</h1><p style="color:var(--ink-3)">没有找到与「${escapeHtml(q)}」相关的内容</p>`;
+    $('#doc').innerHTML = `
+      <div class="hero"><span class="hero-kicker">搜索</span><h1>${escapeHtml(q)}</h1>
+      <p class="lead">未找到相关内容。可尝试更短的关键词，例如「DV01」「信用点差」「行权」。</p></div>
+      <p style="color:var(--ink-3);font-size:13px">当前索引：${pool.length} 篇文档${FULLTEXT.length ? '（含正文）' : '（仅标题，正文索引仍在加载）'}</p>`;
     $('#docFoot').innerHTML = '';
     return;
   }
+
   $('#doc').innerHTML = `
-    <h1>搜索「${escapeHtml(q)}」</h1>
-    <p style="color:var(--ink-3);margin-top:-4px">共 ${hits.length} 条结果</p>
-    <div style="margin-top:16px">
+    <div class="hero" style="margin-bottom:6px">
+      <span class="hero-kicker">搜索结果</span>
+      <h1>${escapeHtml(q)}</h1>
+      <p class="lead" style="font-size:13.5px;margin:0">共 ${hits.length} 篇文档命中${
+        FULLTEXT.length ? '' : '　<span style="color:var(--accent)">（正文索引加载中，当前仅匹配标题）</span>'}</p>
+    </div>
+    <div class="sr-list">
       ${hits.map(i => `
-        <a class="sr-item" href="#/${i.group}/${i.slug}">
-          <div class="t">${i.groupTitle} / ${i.title}</div>
-          <div class="d">${i.desc || i.sub || ''}</div>
+        <a class="sr-item" href="#/${i.slug}">
+          <div class="sr-crumb">${i.groupTitle}</div>
+          <div class="t">${hl(i.title)}</div>
+          <div class="d">${hl(i.snippet)}</div>
         </a>`).join('')}
     </div>`;
   $('#docFoot').innerHTML = '';
@@ -330,6 +393,13 @@ function resetAIEmpty() {
       </div>
     </div>`;
   bindChips();
+
+  // 空闲时构建全文索引（不阻塞首屏）
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(buildFulltext, { timeout: 2500 });
+  } else {
+    setTimeout(buildFulltext, 800);
+  }
 }
 
 function bindChips() {
@@ -421,8 +491,16 @@ function init() {
   window.addEventListener('hashchange', route);
   route();
 
+  const params = new URLSearchParams(location.search);
   // 支持 ?ai=1 直接打开 AI 面板（便于演示与分享）
-  if (new URLSearchParams(location.search).get('ai') === '1') toggleAI(true);
+  if (params.get('ai') === '1') toggleAI(true);
+  // 支持 ?q=关键词 直接展示搜索结果
+  const q0 = params.get('q');
+  if (q0 && q0.trim()) {
+    $('#searchInput').value = q0;
+    const run = () => doSearch(q0);
+    FULLTEXT.length ? run() : setTimeout(run, 1200);
+  }
 
   $('#menuBtn').addEventListener('click', openSidebar);
   $('#scrim').addEventListener('click', closeSidebar);
@@ -481,6 +559,13 @@ function init() {
   });
 
   bindChips();
+
+  // 空闲时构建全文索引（不阻塞首屏）
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(buildFulltext, { timeout: 2500 });
+  } else {
+    setTimeout(buildFulltext, 800);
+  }
 
   // ⌘K / Ctrl+K
   document.addEventListener('keydown', e => {

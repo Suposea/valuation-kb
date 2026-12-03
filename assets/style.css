@@ -669,9 +669,9 @@ body.ai-open .main { margin-right: var(--ai-w); }
 .doc-toc::-webkit-scrollbar { display: none; }
 body.ai-open .doc-toc { display: none !important; }
 
-/* 仅当视口足够宽时才显示大纲，避免与正文重叠 */
-@media (min-width: 1520px) {
-  .doc-toc { display: block; }
+/* 仅在足够宽的视口显示大纲：需满足 版心(980) + 间距 + 大纲(190) 不重叠 */
+@media (min-width: 1720px) {
+  .doc-toc { display: block; right: 22px; }
 }
 
 .doc-toc .toc-title {
@@ -814,3 +814,55 @@ body.ai-open .doc-toc { display: none !important; }
 .doc table td:first-child { white-space: nowrap; }
 .doc table th:last-child,
 .doc table td:last-child { text-align: right; padding-right: 4px; }
+
+/* ───────── 版心宽度适配 ───────── */
+:root { --doc-max: 980px; }
+
+.main {
+  padding: 34px 56px 90px;
+  align-items: center;
+}
+.doc, .doc-foot { width: 100%; max-width: 980px; }
+
+/* 宽屏再放宽一档，充分利用横向空间 */
+@media (min-width: 1660px) {
+  .doc, .doc-foot { max-width: 1040px; }
+}
+
+/* 中屏：跟随可用宽度 */
+@media (max-width: 1440px) {
+  .doc, .doc-foot { max-width: 900px; }
+}
+@media (max-width: 1180px) {
+  .doc, .doc-foot { max-width: 100%; }
+}
+
+/* 正文内边距：左右略收，内容更饱满 */
+.doc { padding: 46px 52px 54px; }
+
+@media (max-width: 900px) {
+  .main { padding: 18px 14px 56px; }
+  .doc { padding: 26px 20px 32px; }
+}
+
+/* ───────── 搜索结果 ───────── */
+.sr-list { margin-top: 18px; display: flex; flex-direction: column; gap: 2px; }
+.sr-item {
+  display: block; padding: 16px 18px;
+  border-radius: 10px; text-decoration: none; color: inherit;
+  border: 1px solid transparent; transition: .16s;
+}
+.sr-item:hover { background: var(--surface-2); border-color: var(--line); }
+.sr-crumb {
+  font-size: 10.5px; letter-spacing: .8px; text-transform: uppercase;
+  color: var(--brand); opacity: .8; margin-bottom: 4px;
+}
+.sr-item .t { font-size: 15.5px; font-weight: 650; color: var(--ink); margin-bottom: 4px; }
+.sr-item .d {
+  font-size: 13px; color: var(--ink-3); line-height: 1.72;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.sr-item mark {
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: var(--brand); padding: 0 2px; border-radius: 3px; font-weight: 600;
+}
