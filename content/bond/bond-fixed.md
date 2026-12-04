@@ -5,7 +5,9 @@
 
 <div class="lead-block">固息债估值采用现金流贴现法：将存续期内各期票息与到期本金，按对应期限的零息利率贴现至估值日，求和即为理论价格。定价的关键在于贴现曲线的选取——中债提供的是市场价格，模型计算的是理论价格，二者的差异通过市场校正利差（Calibration Spread）消化。利差一经反解确定，后续估值与风险计量均建立在该条校正曲线上。风险指标按三种口径分别计量：整条无风险曲线平行移动、单点移动市场报价后重新拔靴、以及仅移动校正利差。三者对应的风险来源不同，不具备相互替代性。</div>
 
-<div class="flow"><div class="node"><b>中债市场价</b><span>外部给定的价格</span></div><div class="link"></div><div class="node"><b>反解校正利差</b><span>令理论价 = 市场价</span></div><div class="link"></div><div class="node"><b>校正后曲线</b><span>用于全部后续计量</span></div><div class="link"></div><div class="node accent"><b>NPV / DV01 / CS01</b><span>三个口径分别度量</span></div></div>
+<div class="flow"><div class="node"><b>中债市场价</b><span>外部给定的价格</span></div>
+
+<div class="cf-timeline" data-slug="bond/bond-fixed"></div><div class="link"></div><div class="node"><b>反解校正利差</b><span>令理论价 = 市场价</span></div><div class="link"></div><div class="node"><b>校正后曲线</b><span>用于全部后续计量</span></div><div class="link"></div><div class="node accent"><b>NPV / DV01 / CS01</b><span>三个口径分别度量</span></div></div>
 
 ## 一、符号约定
 

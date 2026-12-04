@@ -5,7 +5,9 @@
 
 <div class="lead-block">债券远期合约的价值不取决于标的债券本身，而取决于标的债券自估值日至交割日的价格变动与约定交割价之间的差额。定价采用现金持有法：将标的债券估值日全价按资金成本复利至交割日，得到交割时的债券价值，与约定交割价比较后，差额以无风险利率折现回估值日，即为合约净现值。该过程涉及三条曲线——债券曲线计算估值日全价、远期利率曲线计算复利因子、无风险曲线承担折现，三者口径不同，不可替代。</div>
 
-<div class="flow"><div class="node"><b>债券全价 B₀</b><span>估值日标的债券价格</span></div><div class="link"></div><div class="node"><b>复利至交割日</b><span>按远期利率曲线</span></div><div class="link"></div><div class="node"><b>与交割价比较</b><span>F_T − K</span></div><div class="link"></div><div class="node accent"><b>折现回估值日</b><span>无风险曲线，得合约 NPV</span></div></div>
+<div class="flow"><div class="node"><b>债券全价 B₀</b><span>估值日标的债券价格</span></div>
+
+<div class="cf-timeline" data-slug="fwd/bond-forward"></div><div class="link"></div><div class="node"><b>复利至交割日</b><span>按远期利率曲线</span></div><div class="link"></div><div class="node"><b>与交割价比较</b><span>F_T − K</span></div><div class="link"></div><div class="node accent"><b>折现回估值日</b><span>无风险曲线，得合约 NPV</span></div></div>
 
 ## 一、符号约定
 

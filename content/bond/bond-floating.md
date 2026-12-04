@@ -5,7 +5,9 @@
 
 <div class="lead-block">浮息债与固息债采用同一套定价框架，市场校正与贴现逻辑完全一致，差异集中于两方面：票息的确定方式，以及风险维度的划分。已定盘的计息区间适用定盘利率，未定盘区间依据远期利率曲线推算，两类区间不可混同处理。由于浮息债同时受参考利率曲线与贴现曲线影响，其基点价值须按两条曲线分别计量，不可简单相加。</div>
 
-<div class="flow"><div class="node"><b>票息确定</b><span>已定盘用定盘利率，未定盘用远期推算</span></div><div class="link"></div><div class="node"><b>现金流生成</b><span>按计息区间逐期展开</span></div><div class="link"></div><div class="node"><b>两条曲线贴现</b><span>参考利率曲线 + 贴现曲线</span></div><div class="link"></div><div class="node accent"><b>二维风险</b><span>基点价值按曲线分别计量</span></div></div>
+<div class="flow"><div class="node"><b>票息确定</b><span>已定盘用定盘利率，未定盘用远期推算</span></div>
+
+<div class="cf-timeline" data-slug="bond/bond-floating"></div><div class="link"></div><div class="node"><b>现金流生成</b><span>按计息区间逐期展开</span></div><div class="link"></div><div class="node"><b>两条曲线贴现</b><span>参考利率曲线 + 贴现曲线</span></div><div class="link"></div><div class="node accent"><b>二维风险</b><span>基点价值按曲线分别计量</span></div></div>
 
 ## 一、与固息债的关系
 浮息债与固息债在市场校正（Calibration Spread）与 NPV 折现上是同一套框架，第二节与第三节的公式对两个案例同样适用，无需另立方法论。两者的差异只集中在「现金流怎么生成」与「风险有几个维度」两处。

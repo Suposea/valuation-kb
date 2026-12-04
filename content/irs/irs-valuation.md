@@ -5,7 +5,9 @@
 
 <div class="lead-block">利率互换的价值等于固定端现值与浮动端现值之差，两端的差异在于现金流的确定方式：固定端各期票息已知，直接贴现求和；浮动端已定盘区间采用定盘利率，未定盘区间依据远期利率推算后贴现。风险计量采用中心差分法——将曲线平移正负一个基点后分别重算现值，取差值之半。该方法较解析求导更为稳健：现金流时点与计息天数均随曲线变动，解析式易产生偏差，数值差分可规避此类误差。</div>
 
-<div class="flow"><div class="node"><b>两端现金流</b><span>固定端已知、浮动端按远期推算</span></div><div class="link"></div><div class="node"><b>分别贴现</b><span>同一套曲线</span></div><div class="link"></div><div class="node"><b>相减得 NPV</b><span>固定端 − 浮动端</span></div><div class="link"></div><div class="node accent"><b>中心差分求 DV01</b><span>曲线平移 ±1bp 重算</span></div></div>
+<div class="flow"><div class="node"><b>两端现金流</b><span>固定端已知、浮动端按远期推算</span></div>
+
+<div class="cf-timeline" data-slug="irs/irs-valuation"></div><div class="link"></div><div class="node"><b>分别贴现</b><span>同一套曲线</span></div><div class="link"></div><div class="node"><b>相减得 NPV</b><span>固定端 − 浮动端</span></div><div class="link"></div><div class="node accent"><b>中心差分求 DV01</b><span>曲线平移 ±1bp 重算</span></div></div>
 
 ## 一、符号约定
 

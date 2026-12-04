@@ -5,7 +5,9 @@
 
 <div class="lead-block">含权债的估值起点在于确定合约的实际到期日。发行人可赎回债券既可能在行权日被提前赎回，亦可能持有至原始到期日；系统依据行权设定（推荐价、到期价、行权价）取用对应的中债估值，一旦判定为假设行权，即以行权日替代到期日，现金流仅计算至该日。该判断确定后，后续估值与风险计量与普通债券一致。需注意的是，原始到期日在假设行权情形下不参与计算，故长期限债券仅生成数期现金流属正常结果，并非计算差错。</div>
 
-<div class="flow"><div class="node"><b>行权设定</b><span>推荐价 / 到期价 / 行权价</span></div><div class="link"></div><div class="node"><b>取对应估值</b><span>中债对应价格类型</span></div><div class="link"></div><div class="node"><b>假设行权？</b><span>是则到期日改为行权日</span></div><div class="link"></div><div class="node accent"><b>按普通债券计量</b><span>NPV / DV01 / CS01</span></div></div>
+<div class="flow"><div class="node"><b>行权设定</b><span>推荐价 / 到期价 / 行权价</span></div>
+
+<div class="cf-timeline" data-slug="bond/bond-option"></div><div class="link"></div><div class="node"><b>取对应估值</b><span>中债对应价格类型</span></div><div class="link"></div><div class="node"><b>假设行权？</b><span>是则到期日改为行权日</span></div><div class="link"></div><div class="node accent"><b>按普通债券计量</b><span>NPV / DV01 / CS01</span></div></div>
 
 ## 一、符号约定
 

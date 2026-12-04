@@ -5,7 +5,9 @@
 
 <div class="lead-block">拔靴解决的问题，是市场报价与贴现需求之间的口径差异。市场直接报出的是附息债券的到期收益率，其中混合了各期现金流的影响，不能直接用于贴现；估值所需的是零息利率。方法上自最短期限起算：假定前期即期利率已知，令按此贴现所得的债券现值等于面值，解出当期唯一的未知即期利率，再递推至下一期限。逐期推进，即可还原完整的即期利率曲线。</div>
 
-<div class="flow"><div class="node"><b>市场报价</b><span>附息债券到期收益率</span></div><div class="link"></div><div class="node"><b>逐期递推</b><span>每期只解一个未知数</span></div><div class="link"></div><div class="node accent"><b>即期曲线</b><span>用于现金流贴现</span></div></div>
+<div class="flow"><div class="node"><b>市场报价</b><span>附息债券到期收益率</span></div>
+
+<div class="cf-timeline" data-slug="curve/bootstrapping"></div><div class="link"></div><div class="node"><b>逐期递推</b><span>每期只解一个未知数</span></div><div class="link"></div><div class="node accent"><b>即期曲线</b><span>用于现金流贴现</span></div></div>
 
 ## 一、拔靴方法
 

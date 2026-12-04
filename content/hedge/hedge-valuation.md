@@ -5,7 +5,9 @@
 
 <div class="lead-block">套期估值的核心在于剥离被套期债券中的信用风险，构造一张仅含利率风险的虚拟券，使其得以与纯利率工具置于同一尺度下比较。具体做法为：先计算利率互换浮动端现值，再反解虚拟券票面利率，使虚拟券现值与该金额相等，解得的差额即为信用点差。此后被套期项目以虚拟券形式参与估值：票面利率等于原始票面利率减去信用点差，到期日调整为与互换一致，贴现采用互换曲线而非中债曲线。</div>
 
-<div class="flow"><div class="node"><b>互换浮动端现值</b><span>按互换曲线折现</span></div><div class="link"></div><div class="node"><b>反解虚拟券票面</b><span>令两者现值相等</span></div><div class="link"></div><div class="node"><b>剥离信用点差</b><span>原始票面 − 虚拟券票面</span></div><div class="link"></div><div class="node accent"><b>按虚拟券估值</b><span>沿用互换曲线，非中债曲线</span></div></div>
+<div class="flow"><div class="node"><b>互换浮动端现值</b><span>按互换曲线折现</span></div>
+
+<div class="cf-timeline" data-slug="hedge/hedge-valuation"></div><div class="link"></div><div class="node"><b>反解虚拟券票面</b><span>令两者现值相等</span></div><div class="link"></div><div class="node"><b>剥离信用点差</b><span>原始票面 − 虚拟券票面</span></div><div class="link"></div><div class="node accent"><b>按虚拟券估值</b><span>沿用互换曲线，非中债曲线</span></div></div>
 
 ## 一、符号约定
 

@@ -162,6 +162,9 @@ async function renderDoc(slug) {
       </div>
       <div class="doc-body">${body}</div>`;
 
+    // 现金流时间轴
+    if (typeof renderAllTimelines === 'function') renderAllTimelines();
+
     // 目录内锚点 + 右侧文内大纲
     const heads = $$('.doc-body h2, .doc-body h3');
     heads.forEach((h, i) => { h.id = 'sec' + i; });

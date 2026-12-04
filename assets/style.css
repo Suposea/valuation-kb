@@ -924,3 +924,30 @@ body.ai-open .doc-toc { display: none !important; }
   .case-grid { column-count: 1; }
   .case-grid dt { min-width: 58px; }
 }
+
+/* ═══════════════════════════════════════════════
+   现金流时间轴
+   ═══════════════════════════════════════════════ */
+.cf-timeline {
+  margin: 6px 0 30px;
+  padding: 18px 20px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cf-title {
+  font-size: 12px; font-weight: 650; color: var(--ink-2);
+  margin-bottom: 6px; letter-spacing: .2px;
+}
+.cf-svg {
+  display: block; width: 100%; height: auto;
+  font-family: var(--font);
+}
+.cf-svg text { user-select: none; }
+
+@media (max-width: 760px) {
+  .cf-timeline { padding: 12px 8px 6px; }
+  .cf-svg { min-width: 620px; }
+  .cf-timeline { overflow-x: auto; }
+}
