@@ -80,7 +80,7 @@ const TIMELINES = {
       { pos: 0.05, label: '成交日 T', sub: '市值 V₀', kind: 'start' },
       { pos: 0.32, label: '付息日', sub: '期间利息 C', kind: 'coupon' },
       { pos: 0.58, label: '估值日 t', sub: '市值 V₁', kind: 'value' },
-      { pos: 0.80, label: '交割日 T+9', sub: '交割价 K', kind: 'key' },
+      { pos: 0.77, label: '交割日 T+9', sub: '交割价 K', kind: 'key' },
       { pos: 0.96, label: '付息日', sub: '利息 C', kind: 'plain' },
     ],
     foot: 'NPV = L · φ · (F_T − K) · DF(0,T)：把债券复利到交割日，与交割价比较后折现回估值日'
@@ -111,12 +111,14 @@ function renderTimeline(host) {
   const cfg = TIMELINES[slug];
   if (!cfg) return;
 
-  const W = 900, PAD = 58, AXIS_Y = 138;
+  const W = 960, PAD = 62, AXIS_Y = 152;
   const inner = W - PAD * 2;
   const X = p => PAD + p * inner;
-  const BW = 118, BH = 54, BY = 52;   // 方块宽高与顶部位置
+  const n = cfg.nodes.length;
+  const BW = n >= 6 ? 112 : (n === 5 ? 130 : 140);
+  const BH = 62, BY = 56;   // 方块宽高与顶部位置
 
-  let svg = `<svg viewBox="0 0 ${W} 210" class="cf-svg" role="img" aria-label="${cfg.title}">`;
+  let svg = `<svg viewBox="0 0 ${W} 232" class="cf-svg" role="img" aria-label="${cfg.title}">`;
 
   // 主轴
   svg += `<line x1="${PAD - 14}" y1="${AXIS_Y}" x2="${W - PAD + 14}" y2="${AXIS_Y}"
@@ -130,9 +132,9 @@ function renderTimeline(host) {
              stroke="rgba(180,118,60,.55)" stroke-width="1.4" stroke-dasharray="5 4"/>`;
     svg += `<g transform="translate(${PAD - 12}, 16)">
       <line x1="0" y1="0" x2="24" y2="0" stroke="var(--brand)" stroke-width="1.6" opacity=".7"/>
-      <text x="30" y="3.5" font-size="10.5" fill="var(--ink-3)">固定端</text>
+      <text x="30" y="3.5" font-size="11.5" fill="var(--ink-3)">固定端</text>
       <line x1="92" y1="0" x2="116" y2="0" stroke="rgba(180,118,60,.7)" stroke-width="1.4" stroke-dasharray="5 4"/>
-      <text x="122" y="3.5" font-size="10.5" fill="var(--ink-3)">浮动端</text>
+      <text x="122" y="3.5" font-size="11.5" fill="var(--ink-3)">浮动端</text>
     </g>`;
   }
 
@@ -151,21 +153,21 @@ function renderTimeline(host) {
              fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.2"/>`;
 
     // 文字
-    svg += `<text x="${cx}" y="${BY + 22}" text-anchor="middle"
-             font-size="12.5" font-weight="650" fill="${c.text}">${n.label}</text>`;
-    svg += `<text x="${cx}" y="${BY + 40}" text-anchor="middle"
-             font-size="10.5" fill="${c.text}" opacity="${n.kind === 'value' || n.kind === 'key' ? '.92' : '.72'}">${n.sub}</text>`;
+    svg += `<text x="${cx}" y="${BY + 25}" text-anchor="middle"
+             font-size="${n >= 6 ? 12.6 : 14}" font-weight="650" fill="${c.text}">${n.label}</text>`;
+    svg += `<text x="${cx}" y="${BY + 46}" text-anchor="middle"
+             font-size="${n >= 6 ? 10.8 : 11.8}" fill="${c.text}" opacity="${n.kind === 'value' || n.kind === 'key' ? '.92' : '.72'}">${n.sub}</text>`;
 
     // 轴下方的时点说明（仅关键节点）
     if (n.kind === 'key' || n.kind === 'value') {
-      svg += `<text x="${cx}" y="${AXIS_Y + 22}" text-anchor="middle"
-               font-size="10.5" fill="var(--brand)" opacity=".85">${n.label}</text>`;
+      svg += `<text x="${cx}" y="${AXIS_Y + 24}" text-anchor="middle"
+               font-size="11.5" fill="var(--brand)" opacity=".85">${n.label}</text>`;
     }
   });
 
   // 底部说明
   if (cfg.foot) {
-    svg += `<text x="${PAD - 14}" y="196" font-size="11.5" fill="var(--ink-3)">${cfg.foot}</text>`;
+    svg += `<text x="${PAD - 14}" y="216" font-size="12.5" fill="var(--ink-3)">${cfg.foot}</text>`;
   }
 
   svg += '</svg>';

@@ -951,3 +951,17 @@ body.ai-open .doc-toc { display: none !important; }
   .cf-svg { min-width: 620px; }
   .cf-timeline { overflow-x: auto; }
 }
+
+/* 时间轴：加宽出血 + 与框架图拉开距离，让它单独成块 */
+.cf-timeline {
+  margin: 30px -24px 34px;
+  padding: 20px 26px 12px;
+  border-radius: 10px;
+}
+.cf-title {
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+@media (max-width: 900px) {
+  .cf-timeline { margin: 22px 0 26px; padding: 14px 10px 8px; }
+}
