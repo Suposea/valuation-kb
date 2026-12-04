@@ -966,10 +966,166 @@ body.ai-open .doc-toc { display: none !important; }
   .cf-timeline { margin: 22px 0 26px; padding: 14px 10px 8px; }
 }
 
-/* SVG 文字清晰化：避免合成粗体与次像素渲染导致的糊字 */
-.cf-svg text {
-  text-rendering: geometricPrecision;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+
+
+/* ═══════════════════════════════════════════════
+   现金流时间轴（HTML/CSS 版，文字为原生文本，不糊）
+   ═══════════════════════════════════════════════ */
+.cf-timeline {
+  margin: 30px -24px 34px;
+  padding: 20px 26px 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
-.cf-svg { shape-rendering: geometricPrecision; }
+.cf-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.cf-title {
+  font-size: 13px; font-weight: 700; color: var(--ink);
+  letter-spacing: .2px;
+}
+.cf-legend {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--ink-3);
+}
+.cf-legend i {
+  display: inline-block; width: 22px; height: 0;
+  border-top: 1.6px solid var(--brand);
+}
+.cf-legend i.lg-dash {
+  border-top-style: dashed;
+  border-top-color: rgba(180,118,60,.75);
+  margin-left: 12px;
+}
+
+/* 轨道 */
+.cf-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 22px;
+}
+/* 主轴：位于圆点所在水平线 */
+.cf-track::before {
+  content: '';
+  position: absolute;
+  left: -6px; right: -6px;
+  top: 96px;                     /* 方块 62 + 竖线 26 + 圆点半径 */
+  height: 1.5px;
+  background: color-mix(in srgb, var(--brand) 55%, transparent);
+  z-index: 0;
+}
+/* 浮动端虚线（IRS） */
+.cf-track.dual::after {
+  content: '';
+  position: absolute;
+  left: -6px; right: -6px;
+  top: 112px;
+  height: 0;
+  border-top: 1.6px dashed rgba(180,118,60,.62);
+  z-index: 0;
+}
+
+.cf-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* 节点方块 */
+.cf-box {
+  width: 100%;
+  min-width: 104px;
+  max-width: 150px;
+  min-height: 62px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+  box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.cf-box b {
+  display: block;
+  font-size: 13.5px; font-weight: 700; line-height: 1.35;
+  color: var(--ink);
+}
+.cf-box span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px; line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* 各类型的配色 */
+.cf-node.k-start .cf-box {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+}
+.cf-node.k-coupon .cf-box {
+  background: color-mix(in srgb, #b4763c 8%, var(--surface));
+  border-color: color-mix(in srgb, #b4763c 32%, var(--line));
+}
+.cf-node.k-value .cf-box,
+.cf-node.k-key .cf-box {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.cf-node.k-value .cf-box b,
+.cf-node.k-key .cf-box b { color: #fff; }
+.cf-node.k-value .cf-box span,
+.cf-node.k-key .cf-box span { color: rgba(255,255,255,.82); }
+
+/* 竖线与圆点 */
+.cf-stem {
+  width: 0; height: 26px;
+  border-left: 1.2px solid var(--line);
+}
+.cf-node.k-start .cf-stem { border-left-color: var(--brand-line); }
+.cf-node.k-coupon .cf-stem { border-left-color: color-mix(in srgb, #b4763c 32%, var(--line)); }
+.cf-node.k-value .cf-stem,
+.cf-node.k-key .cf-stem { border-left-color: var(--brand); }
+
+.cf-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  box-shadow: 0 0 0 2.5px var(--surface-2);
+}
+.cf-node.k-start .cf-dot { background: var(--brand-line); }
+.cf-node.k-coupon .cf-dot { background: #b4763c; }
+.cf-node.k-value .cf-dot,
+.cf-node.k-key .cf-dot { background: var(--brand); }
+
+/* 底部说明 */
+.cf-foot {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+/* 窄屏：横向滚动，节点不压缩 */
+@media (max-width: 820px) {
+  .cf-timeline { margin: 24px 0 28px; padding: 16px 14px 14px; }
+  .cf-track {
+    overflow-x: auto;
+    padding-bottom: 12px;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+  .cf-node { flex: 0 0 120px; }
+  .cf-box { min-width: 120px; }
+}
