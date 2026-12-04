@@ -158,11 +158,9 @@ function renderTimeline(host) {
     svg += `<text x="${cx}" y="${BY + 46}" text-anchor="middle"
              font-size="${n >= 6 ? 10.8 : 11.8}" fill="${c.text}" opacity="${n.kind === 'value' || n.kind === 'key' ? '.92' : '.72'}">${n.sub}</text>`;
 
-    // 轴下方的时点说明（仅关键节点）
-    if (n.kind === 'key' || n.kind === 'value') {
-      svg += `<text x="${cx}" y="${AXIS_Y + 24}" text-anchor="middle"
-               font-size="11.5" fill="var(--brand)" opacity=".85">${n.label}</text>`;
-    }
+    // 轴上的时点标记（不再重复写字，避免与方块内标签视觉重叠）
+    svg += `<circle cx="${cx}" cy="${AXIS_Y}" r="4.5" fill="${c.stroke}"
+             stroke="var(--surface-2)" stroke-width="2.2"/>`;
   });
 
   // 底部说明
