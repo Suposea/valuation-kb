@@ -10,7 +10,7 @@
 (function () {
   var sc = new URLSearchParams(location.search).get('sharecode');
   window.__SC = sc ? ('?sharecode=' + sc) : '';
-  ['assets/vendor/katex/katex.min.css', 'assets/style.css'].forEach(function (h) {
+  ['assets/style.css'].forEach(function (h) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = h + window.__SC;
@@ -168,7 +168,6 @@
   var q = window.__SC || '';
   var files = [
     'assets/vendor/marked.min.js',
-    'assets/vendor/katex/katex.min.js',
     'assets/catalog.js',
     'assets/timeline.js',
     'assets/app.js'

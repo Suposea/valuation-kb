@@ -24,6 +24,25 @@ CATALOG.forEach(g => g.items.forEach(it => INDEX.push({
 })));
 const TOTAL = INDEX.length;
 
+/* ───────── KaTeX 按需加载（首页无公式，不必付 271KB 代价） ───────── */
+let katexReady = null;
+function ensureKatex() {
+  if (window.katex) return Promise.resolve();
+  if (katexReady) return katexReady;
+  const q = window.__SC || '';
+  katexReady = new Promise((resolve) => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'assets/vendor/katex/katex.min.css' + q;
+    document.head.appendChild(l);
+    const sc = document.createElement('script');
+    sc.src = 'assets/vendor/katex/katex.min.js' + q;
+    sc.onload = sc.onerror = () => resolve();
+    document.body.appendChild(sc);
+  });
+  return katexReady;
+}
+
 /* ───────── KaTeX 公式渲染 ───────── */
 function renderMarkdown(md) {
   const blocks = [];
@@ -150,6 +169,9 @@ async function renderDoc(slug) {
 
     // 去掉首个 H1（用统一标题替代表达）
     md = md.replace(/^#\s+.*\n+/, '');
+
+    // 公式库按需加载：等它就绪再渲染，避免公式退化
+    await ensureKatex();
 
     // 元信息块（.doc-meta）现在由内容侧直接控制，这里只做渲染
     const body = renderMarkdown(md);
