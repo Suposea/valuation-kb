@@ -7,7 +7,9 @@
 
 <div class="flow"><div class="node"><b>中债市场价</b><span>外部给定的价格</span></div>
 
-<div class="cf-timeline" data-slug="bond/bond-fixed"></div><div class="link"></div><div class="node"><b>反解校正利差</b><span>令理论价 = 市场价</span></div><div class="link"></div><div class="node"><b>校正后曲线</b><span>用于全部后续计量</span></div><div class="link"></div><div class="node accent"><b>NPV / DV01 / CS01</b><span>三个口径分别度量</span></div></div>
+<div class="link"></div><div class="node"><b>反解校正利差</b><span>令理论价 = 市场价</span></div><div class="link"></div><div class="node"><b>校正后曲线</b><span>用于全部后续计量</span></div><div class="link"></div><div class="node accent"><b>NPV / DV01 / CS01</b><span>三个口径分别度量</span></div></div>
+
+<div class="cf-timeline" data-slug="bond/bond-fixed"></div>
 
 ## 一、符号约定
 

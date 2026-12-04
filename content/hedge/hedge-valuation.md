@@ -7,7 +7,9 @@
 
 <div class="flow"><div class="node"><b>互换浮动端现值</b><span>按互换曲线折现</span></div>
 
-<div class="cf-timeline" data-slug="hedge/hedge-valuation"></div><div class="link"></div><div class="node"><b>反解虚拟券票面</b><span>令两者现值相等</span></div><div class="link"></div><div class="node"><b>剥离信用点差</b><span>原始票面 − 虚拟券票面</span></div><div class="link"></div><div class="node accent"><b>按虚拟券估值</b><span>沿用互换曲线，非中债曲线</span></div></div>
+<div class="link"></div><div class="node"><b>反解虚拟券票面</b><span>令两者现值相等</span></div><div class="link"></div><div class="node"><b>剥离信用点差</b><span>原始票面 − 虚拟券票面</span></div><div class="link"></div><div class="node accent"><b>按虚拟券估值</b><span>沿用互换曲线，非中债曲线</span></div></div>
+
+<div class="cf-timeline" data-slug="hedge/hedge-valuation"></div>
 
 ## 一、符号约定
 

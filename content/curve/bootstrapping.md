@@ -7,7 +7,9 @@
 
 <div class="flow"><div class="node"><b>市场报价</b><span>附息债券到期收益率</span></div>
 
-<div class="cf-timeline" data-slug="curve/bootstrapping"></div><div class="link"></div><div class="node"><b>逐期递推</b><span>每期只解一个未知数</span></div><div class="link"></div><div class="node accent"><b>即期曲线</b><span>用于现金流贴现</span></div></div>
+<div class="link"></div><div class="node"><b>逐期递推</b><span>每期只解一个未知数</span></div><div class="link"></div><div class="node accent"><b>即期曲线</b><span>用于现金流贴现</span></div></div>
+
+<div class="cf-timeline" data-slug="curve/bootstrapping"></div>
 
 ## 一、拔靴方法
 

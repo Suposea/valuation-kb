@@ -7,7 +7,9 @@
 
 <div class="flow"><div class="node"><b>两端现金流</b><span>固定端已知、浮动端按远期推算</span></div>
 
-<div class="cf-timeline" data-slug="irs/irs-valuation"></div><div class="link"></div><div class="node"><b>分别贴现</b><span>同一套曲线</span></div><div class="link"></div><div class="node"><b>相减得 NPV</b><span>固定端 − 浮动端</span></div><div class="link"></div><div class="node accent"><b>中心差分求 DV01</b><span>曲线平移 ±1bp 重算</span></div></div>
+<div class="link"></div><div class="node"><b>分别贴现</b><span>同一套曲线</span></div><div class="link"></div><div class="node"><b>相减得 NPV</b><span>固定端 − 浮动端</span></div><div class="link"></div><div class="node accent"><b>中心差分求 DV01</b><span>曲线平移 ±1bp 重算</span></div></div>
+
+<div class="cf-timeline" data-slug="irs/irs-valuation"></div>
 
 ## 一、符号约定
 
@@ -45,6 +47,7 @@ $$
 与 DV01 的关系：Forward DV01（公式 6）就是对该远期利率 r′ⱼ 平移 ±1bp 后重算浮动端 NPV。
 
 ## 三、核心公式
+
 ### （一）NPV（收固定 / 付浮动）
 
 $$

@@ -7,7 +7,9 @@
 
 <div class="flow"><div class="node"><b>行权设定</b><span>推荐价 / 到期价 / 行权价</span></div>
 
-<div class="cf-timeline" data-slug="bond/bond-option"></div><div class="link"></div><div class="node"><b>取对应估值</b><span>中债对应价格类型</span></div><div class="link"></div><div class="node"><b>假设行权？</b><span>是则到期日改为行权日</span></div><div class="link"></div><div class="node accent"><b>按普通债券计量</b><span>NPV / DV01 / CS01</span></div></div>
+<div class="link"></div><div class="node"><b>取对应估值</b><span>中债对应价格类型</span></div><div class="link"></div><div class="node"><b>假设行权？</b><span>是则到期日改为行权日</span></div><div class="link"></div><div class="node accent"><b>按普通债券计量</b><span>NPV / DV01 / CS01</span></div></div>
+
+<div class="cf-timeline" data-slug="bond/bond-option"></div>
 
 ## 一、符号约定
 

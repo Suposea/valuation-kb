@@ -7,7 +7,9 @@
 
 <div class="flow"><div class="node"><b>债券全价 B₀</b><span>估值日标的债券价格</span></div>
 
-<div class="cf-timeline" data-slug="fwd/bond-forward"></div><div class="link"></div><div class="node"><b>复利至交割日</b><span>按远期利率曲线</span></div><div class="link"></div><div class="node"><b>与交割价比较</b><span>F_T − K</span></div><div class="link"></div><div class="node accent"><b>折现回估值日</b><span>无风险曲线，得合约 NPV</span></div></div>
+<div class="link"></div><div class="node"><b>复利至交割日</b><span>按远期利率曲线</span></div><div class="link"></div><div class="node"><b>与交割价比较</b><span>F_T − K</span></div><div class="link"></div><div class="node accent"><b>折现回估值日</b><span>无风险曲线，得合约 NPV</span></div></div>
+
+<div class="cf-timeline" data-slug="fwd/bond-forward"></div>
 
 ## 一、符号约定
 
