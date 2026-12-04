@@ -965,3 +965,11 @@ body.ai-open .doc-toc { display: none !important; }
 @media (max-width: 900px) {
   .cf-timeline { margin: 22px 0 26px; padding: 14px 10px 8px; }
 }
+
+/* SVG 文字清晰化：避免合成粗体与次像素渲染导致的糊字 */
+.cf-svg text {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.cf-svg { shape-rendering: geometricPrecision; }

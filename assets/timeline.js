@@ -143,24 +143,23 @@ function renderTimeline(host) {
     const c = CF_COLORS[n.kind] || CF_COLORS.plain;
     const x0 = cx - BW / 2;
 
-    // 竖向连接线 + 箭头
-    svg += `<line x1="${cx}" y1="${BY + BH}" x2="${cx}" y2="${AXIS_Y - 7}"
-             stroke="${c.stroke}" stroke-width="1.3"/>`;
-    svg += `<path d="M${cx} ${AXIS_Y - 1} l-4.5 -8 h9 z" fill="${c.stroke}"/>`;
+    // 竖向连接线（不画箭头，避免与轴点重叠）
+    svg += `<line x1="${cx}" y1="${BY + BH}" x2="${cx}" y2="${AXIS_Y - 3}"
+             stroke="${c.stroke}" stroke-width="1.2" opacity=".75"/>`;
 
     // 节点方块
     svg += `<rect x="${x0}" y="${BY}" width="${BW}" height="${BH}" rx="7"
              fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.2"/>`;
 
-    // 文字
-    svg += `<text x="${cx}" y="${BY + 25}" text-anchor="middle"
-             font-size="${n >= 6 ? 12.6 : 14}" font-weight="650" fill="${c.text}">${n.label}</text>`;
-    svg += `<text x="${cx}" y="${BY + 46}" text-anchor="middle"
-             font-size="${n >= 6 ? 10.8 : 11.8}" fill="${c.text}" opacity="${n.kind === 'value' || n.kind === 'key' ? '.92' : '.72'}">${n.sub}</text>`;
+    // 文字：font-weight 用标准值 700，避免浏览器合成加粗造成糊字
+    svg += `<text x="${cx}" y="${BY + 26}" text-anchor="middle"
+             font-size="${n >= 6 ? 14 : 15.5}" font-weight="700" fill="${c.text}">${n.label}</text>`;
+    svg += `<text x="${cx}" y="${BY + 47}" text-anchor="middle"
+             font-size="${n >= 6 ? 11.5 : 12.5}" fill="${c.text}" opacity="${n.kind === 'value' || n.kind === 'key' ? '.9' : '.7'}">${n.sub}</text>`;
 
-    // 轴上的时点标记（不再重复写字，避免与方块内标签视觉重叠）
-    svg += `<circle cx="${cx}" cy="${AXIS_Y}" r="4.5" fill="${c.stroke}"
-             stroke="var(--surface-2)" stroke-width="2.2"/>`;
+    // 轴上的时点标记
+    svg += `<circle cx="${cx}" cy="${AXIS_Y}" r="4" fill="${c.stroke}"
+             stroke="var(--surface-2)" stroke-width="2"/>`;
   });
 
   // 底部说明
