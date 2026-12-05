@@ -33,28 +33,28 @@ const TIMELINES = {
   },
 
   'bond/bond-floating': {
-    title: '浮息债现金流：已定盘用定盘利率，未定盘用远期预估',
+    title: '浮息债现金流：以估值日为界，前段已定盘、后段用远期预估',
     nodes: [
-      { label: '估值日', sub: '2026-09-16', kind: 'start' },
+      { label: '起息', sub: '2025-01-03', kind: 'start' },
       { label: '已定盘', sub: '定盘利率', kind: 'coupon' },
-      { label: '已定盘', sub: '定盘利率', kind: 'coupon' },
+      { label: '估值日', sub: '2026-09-16', kind: 'value' },
       { label: '未定盘', sub: '远期预估', kind: 'plain' },
       { label: '未定盘', sub: '远期预估', kind: 'plain' },
-      { label: '到期', sub: '本金 + 末期票息', kind: 'key' }
+      { label: '到期', sub: '2028-01-03　本金 + 票息', kind: 'key' }
     ],
-    foot: '估值日之前已发生的定盘区间用实际定盘利率；之后的重设周期用远期利率曲线推算'
+    foot: '3M 重设、共 12 个计息期：估值日前的区间用实际定盘利率，之后的区间用远期利率曲线推算'
   },
 
   'bond/bond-option': {
     title: '含权债现金流：行权日是一次分叉',
     nodes: [
       { label: '估值日', sub: '2026-11-02', kind: 'start' },
-      { label: '第 1 期', sub: '票息 1.74', kind: 'coupon' },
-      { label: '第 2 期', sub: '票息 1.74', kind: 'coupon' },
-      { label: '行权日', sub: '2029-10-30', kind: 'key' },
-      { label: '原始到期', sub: '2096-12-31', kind: 'plain' }
+      { label: '第 1 期', sub: '2027-10-30　票息 1.74', kind: 'coupon' },
+      { label: '第 2 期', sub: '2028-10-30　票息 1.74', kind: 'coupon' },
+      { label: '第 3 期 = 行权日', sub: '2029-10-30　1.74 + 本金', kind: 'key' },
+      { label: '原始到期', sub: '2096-12-31（不参与）', kind: 'plain' }
     ],
-    foot: '判定假设行权 → 现金流只算到行权日，原始到期日不参与计算；判定不行权 → 按原始到期日展开'
+    foot: '本例假设行权，现金流共 3 期、终点为行权日；原始到期日 2096-12-31 不参与计算'
   },
 
   'irs/irs-valuation': {
@@ -71,15 +71,14 @@ const TIMELINES = {
   },
 
   'fwd/bond-forward': {
-    title: '债券远期：三个时点决定合约价值',
+    title: '债券远期：合约成立、估值、交割三个时点',
     nodes: [
-      { label: '成交日 T', sub: '市值 V₀', kind: 'start' },
-      { label: '付息日', sub: '期间利息 C', kind: 'coupon' },
-      { label: '估值日 t', sub: '市值 V₁', kind: 'value' },
-      { label: '交割日 T+9', sub: '交割价 K', kind: 'key' },
-      { label: '付息日', sub: '利息 C', kind: 'plain' }
+      { label: '成交日 T', sub: '约定交割价 K', kind: 'start' },
+      { label: '估值日', sub: '2026-09-16　市值 V₀', kind: 'value' },
+      { label: '交割日', sub: '2026-12-15（T+90）', kind: 'key' },
+      { label: '付息日', sub: '2027-01-06　利息 C', kind: 'plain' }
     ],
-    foot: 'NPV = L · φ · (F_T − K) · DF(0,T)：把债券复利到交割日，与交割价比较后折现回估值日'
+    foot: '本例估值日至交割日 90 天：V₀ 按远期利率复利至交割日得 F_T，与 K 比较后以无风险利率折现回估值日'
   },
 
   'hedge/hedge-valuation': {
