@@ -446,32 +446,50 @@ function addMsg(role, text, typing = false) {
   return wrap;
 }
 
+/* 云函数代理端点：API Key 存在服务端，前端不接触任何密钥 */
+const KB_AI_ENDPOINT = 'https://supoman-d9g2fbeci8965fd08-1457021100.ap-shanghai.app.tcloudbase.com/kbai';
+
 async function askAI(q) {
   if (!q.trim()) return;
-  const cfgOk = AI.mode === 'direct' ? !!AI.key : !!AI.url;
-  if (!cfgOk) {
-    addMsg('user', q);
-    addMsg('bot', '还没有配置 AI 接入方式。点击右上角齿轮，填入千问 API Key 或代理地址后即可使用。');
-    openModal();
-    return;
-  }
 
   addMsg('user', q);
   const typing = addMsg('bot', '', true);
   $('#aiSend').disabled = true;
 
   const doc = window.__currentDoc;
-  const ctx = doc ? `【当前文档：${doc.meta.title}】\n${doc.md.slice(0, 6000)}` : '（未选择文档）';
+  const ctx = doc ? `${doc.meta.title}\n${doc.md.slice(0, 2000)}` : '';
   window.__aiHistory = window.__aiHistory || [];
   window.__aiHistory.push({ role: 'user', content: q });
 
   const messages = [
-    { role: 'system', content: AI.system + '\n\n' + ctx },
     ...window.__aiHistory.slice(-6)
   ];
 
   try {
     let answer = '';
+
+    // 默认走云函数代理（无需用户配置任何 Key）
+    if (AI.mode !== 'proxy' && AI.mode !== 'direct') {
+      const r = await fetch(KB_AI_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages, context: ctx })
+      });
+      const j = await r.json();
+      if (j.error) {
+        const e = new Error(j.error);
+        e.code = j.code || '';
+        throw e;
+      }
+      answer = j.reply || '（空回复）';
+      typing.classList.remove('typing');
+      $('.bubble', typing).innerHTML = renderMarkdown(answer);
+      window.__aiHistory.push({ role: 'assistant', content: answer });
+      $('#aiSend').disabled = false;
+      $('#aiBody').scrollTop = $('#aiBody').scrollHeight;
+      return;
+    }
+
     if (AI.mode === 'direct') {
       const r = await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', {
         method: 'POST',
@@ -495,8 +513,19 @@ async function askAI(q) {
     window.__aiHistory.push({ role: 'assistant', content: answer });
   } catch (e) {
     typing.classList.remove('typing');
-    $('.bubble', typing).innerHTML =
-      `请求失败：${escapeHtml(e.message)}<br><br>常见原因：<br>· 直连模式下浏览器可能被 CORS 拦截，建议改用「代理地址」<br>· API Key 无效或额度用尽`;
+    const msg = String(e.message || '');
+    const notReady = e.code === 'AI_NOT_READY'
+      || /未配置|额度|quota|exceeded|limit/i.test(msg);
+    $('.bubble', typing).innerHTML = notReady
+      ? `<div class="ai-fallback">
+           <b>AI 答疑正在配置中</b>
+           <p>问答服务暂未开通，知识库内容不受影响。你可以先：</p>
+           <ul>
+             <li>用顶部<b>搜索框</b>按关键词检索（如「DV01」「信用点差」「行权」）</li>
+             <li>直接阅读左侧各品种文档，每篇都有<b>案例要素</b>与<b>现金流时间轴</b></li>
+           </ul>
+         </div>`
+      : `请求失败：${escapeHtml(msg)}<br><br>请稍后重试；若持续失败，可联系管理员检查 AI 服务状态。`;
   } finally {
     $('#aiSend').disabled = false;
     $('#aiBody').scrollTop = $('#aiBody').scrollHeight;

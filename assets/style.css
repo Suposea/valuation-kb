@@ -1129,3 +1129,16 @@ body.ai-open .doc-toc { display: none !important; }
   .cf-node { flex: 0 0 120px; }
   .cf-box { min-width: 120px; }
 }
+
+/* AI 未就绪时的降级提示 */
+.ai-fallback {
+  font-size: 13.5px; line-height: 1.75; color: var(--ink-2);
+}
+.ai-fallback b {
+  display: block; margin-bottom: 6px;
+  font-size: 14px; color: var(--ink);
+}
+.ai-fallback p { margin: 0 0 8px; }
+.ai-fallback ul { margin: 0; padding-left: 18px; }
+.ai-fallback li { margin: 3px 0; }
+.ai-fallback b + ul b { display: inline; margin: 0; font-size: inherit; }
