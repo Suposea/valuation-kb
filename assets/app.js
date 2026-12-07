@@ -496,6 +496,14 @@ async function askAI(q) {
       }
       if (!j || j.error) throw lastErr || new Error('请求失败');
       answer = j.reply || '（空回复）';
+
+      // 推理模型可能把输出预算耗在思考上，正文被截断
+      const trimmed = String(answer).trim();
+      const looksCut = trimmed.length < 60 ||
+        !/[。！？；.!?;：:）)\]】」』"”]$/.test(trimmed);
+      if (looksCut) {
+        answer = trimmed + '\n\n（回答似乎未完整结束，可点上方问题重试一次）';
+      }
       typing.classList.remove('typing');
       $('.bubble', typing).innerHTML = renderMarkdown(answer);
       window.__aiHistory.push({ role: 'assistant', content: answer });
