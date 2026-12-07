@@ -192,6 +192,9 @@ async function renderDoc(slug) {
     heads.forEach((h, i) => { h.id = 'sec' + i; });
     buildTOC(heads);
 
+    // 笔记 / 备注
+    mountNotes(slug);
+
     // 上下篇
     const idx = INDEX.findIndex(i => i.slug === slug);
     const prev = INDEX[idx - 1], next = INDEX[idx + 1];
@@ -342,7 +345,7 @@ function doSearch(raw) {
     </div>
     <div class="sr-list">
       ${hits.map(i => `
-        <a class="sr-item" href="#/${i.slug}">
+        <a class="sr-item" href="#/${i.slug}" data-slug="${i.slug}">
           <div class="sr-crumb">${i.groupTitle}</div>
           <div class="t">${hl(i.title)}</div>
           <div class="d">${hl(i.snippet)}</div>
@@ -531,6 +534,134 @@ async function askAI(q) {
     $('#aiBody').scrollTop = $('#aiBody').scrollHeight;
   }
 }
+
+/* ───────── 笔记 / 备注 ───────── */
+const KB_NOTE_ENDPOINT = 'https://supoman-d9g2fbeci8965fd08-1457021100.ap-shanghai.app.tcloudbase.com/kbnote';
+
+async function noteApi(payload) {
+  const r = await fetch(KB_NOTE_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || '接口错误');
+  return j.data;
+}
+
+function noteName() {
+  return localStorage.getItem('kb-note-name') || '';
+}
+
+function fmtTime(ts) {
+  const d = new Date(ts || Date.now());
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function mountNotes(slug) {
+  const host = document.createElement('div');
+  host.className = 'note-box';
+  host.dataset.slug = slug;
+  host.innerHTML = `
+    <div class="note-head">
+      <span class="note-title">笔记与备注</span>
+      <span class="note-count"></span>
+    </div>
+    <div class="note-list"><div class="note-empty">加载中…</div></div>
+    <div class="note-editor">
+      <textarea class="note-input" rows="3"
+        placeholder="记下你的理解、待确认的问题、和客户的问答要点…（Ctrl+Enter 保存）"></textarea>
+      <div class="note-actions">
+        <input class="note-name" maxlength="24" placeholder="署名（可留空）" value="${escapeHtml(noteName())}" />
+        <button class="note-save" type="button">保存笔记</button>
+      </div>
+    </div>`;
+  $('#doc').appendChild(host);
+
+  const ta = $('.note-input', host);
+  ta.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); saveNote(host); }
+  });
+  $('.note-save', host).addEventListener('click', () => saveNote(host));
+  $('.note-list', host).addEventListener('click', async (e) => {
+    const btn = e.target.closest('.note-del');
+    if (!btn) return;
+    if (!confirm('确定删除这条笔记？')) return;
+    try {
+      await noteApi({ action: 'remove', id: btn.dataset.id });
+      loadNotes(host);
+    } catch (err) { alert('删除失败：' + err.message); }
+  });
+
+  loadNotes(host);
+}
+
+async function loadNotes(host) {
+  const list = $('.note-list', host);
+  const cnt = $('.note-count', host);
+  try {
+    const rows = await noteApi({ action: 'list', slug: host.dataset.slug });
+    if (!rows.length) {
+      list.innerHTML = '<div class="note-empty">还没有笔记。任何疑问、结论、待确认项都可以记在这里。</div>';
+      cnt.textContent = '';
+      return;
+    }
+    cnt.textContent = rows.length + ' 条';
+    list.innerHTML = rows.map((n) => `
+      <div class="note-item">
+        <div class="note-meta">
+          <b>${escapeHtml(n.author || '匿名')}</b>
+          <span>${fmtTime(n.createdAt)}</span>
+          <button class="note-del" data-id="${n._id}" title="删除">×</button>
+        </div>
+        <div class="note-text">${escapeHtml(n.content).replace(/\n/g, '<br>')}</div>
+      </div>`).join('');
+  } catch (e) {
+    list.innerHTML = `<div class="note-empty">笔记服务暂不可用：${escapeHtml(e.message)}</div>`;
+  }
+}
+
+async function saveNote(host) {
+  const ta = $('.note-input', host);
+  const nameEl = $('.note-name', host);
+  const btn = $('.note-save', host);
+  const content = ta.value.trim();
+  if (!content) { ta.focus(); return; }
+
+  const author = nameEl.value.trim() || '匿名';
+  localStorage.setItem('kb-note-name', nameEl.value.trim());
+
+  btn.disabled = true;
+  btn.textContent = '保存中…';
+  try {
+    await noteApi({ action: 'add', slug: host.dataset.slug, content, author });
+    ta.value = '';
+    await loadNotes(host);
+  } catch (e) {
+    alert('保存失败：' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '保存笔记';
+  }
+}
+
+/* 搜索结果点击：hash 相同时 hashchange 不触发，需手动渲染 */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.sr-item');
+  if (!a) return;
+  const slug = a.dataset.slug;
+  if (!slug) return;
+  e.preventDefault();
+  const target = '#/' + slug;
+  if (location.hash === target) {
+    renderDoc(slug);           // 已在同一 hash，直接渲染
+  } else {
+    location.hash = target;    // 触发 hashchange → route()
+  }
+  const inp = $('#searchInput');
+  if (inp) inp.value = '';
+});
 
 /* ───────── 弹窗 ───────── */
 const openModal = () => $('#modal').classList.add('open');
