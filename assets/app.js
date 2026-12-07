@@ -371,7 +371,7 @@ const closeSidebar = () => { $('#sidebar').classList.remove('open'); $('#scrim')
 
 /* ═════════ AI 面板 ═════════ */
 const AI = {
-  mode: 'direct',
+  mode: 'cloud',
   key: '',
   url: '',
   model: 'qwen-plus',
@@ -471,8 +471,8 @@ async function askAI(q) {
   try {
     let answer = '';
 
-    // 默认走云函数代理（无需用户配置任何 Key）
-    if (AI.mode !== 'proxy' && AI.mode !== 'direct') {
+    // 默认走云函数代理：只有用户显式填了自定义代理 URL 才绕过
+    if (!AI.url) {
       const r = await fetch(KB_AI_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -493,7 +493,7 @@ async function askAI(q) {
       return;
     }
 
-    if (AI.mode === 'direct') {
+    if (AI.key) {
       const r = await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${AI.key}` },
