@@ -473,17 +473,28 @@ async function askAI(q) {
 
     // 默认走云函数代理：只有用户显式填了自定义代理 URL 才绕过
     if (!AI.url) {
-      const r = await fetch(KB_AI_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages, context: ctx })
-      });
-      const j = await r.json();
-      if (j.error) {
-        const e = new Error(j.error);
-        e.code = j.code || '';
-        throw e;
+      // 模型偶尔超过 15s 被网关切断，这里自动重试一次，用户基本无感
+      let j = null, lastErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const r = await fetch(KB_AI_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages, context: ctx })
+          });
+          j = await r.json();
+          if (j && !j.error) break;
+          lastErr = new Error((j && j.error) || '请求失败');
+          if (j && j.code) lastErr.code = j.code;
+        } catch (err) {
+          lastErr = err;
+        }
+        if (attempt === 0) {
+          typing.classList.add('typing');
+          await new Promise((res) => setTimeout(res, 600));
+        }
       }
+      if (!j || j.error) throw lastErr || new Error('请求失败');
       answer = j.reply || '（空回复）';
       typing.classList.remove('typing');
       $('.bubble', typing).innerHTML = renderMarkdown(answer);
