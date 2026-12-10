@@ -1239,3 +1239,31 @@ body.ai-open .doc-toc { display: none !important; }
   .note-name { flex: 1 1 100%; }
   .note-save { margin-left: 0; width: 100%; }
 }
+
+/* ═══════════════════════════════════════════════
+   桌面端侧栏折叠 + 大屏阅读宽度
+   ═══════════════════════════════════════════════ */
+@media (min-width: 901px) {
+  .sidebar { transition: transform .26s ease; }
+  body.sidebar-collapsed .sidebar { transform: translateX(-100%); }
+  body.sidebar-collapsed .main { margin-left: 0; }
+  /* 折叠状态下按钮给出提示 */
+  body.sidebar-collapsed #menuBtn { opacity: 1; }
+}
+
+/* 大屏让正文更宽：1440→900，1680→1020，1920→1100 */
+@media (min-width: 1440px) { :root { --doc-max: 900px; } }
+@media (min-width: 1680px) { :root { --doc-max: 1020px; } }
+@media (min-width: 1920px) { :root { --doc-max: 1100px; } }
+
+/* 正文支持字体缩放（--reading-scale 由按钮控制） */
+.doc-body { font-size: calc(15px * var(--reading-scale, 1)); }
+.doc-body h2 { font-size: calc(20px * var(--reading-scale, 1)); }
+.doc-body h3 { font-size: calc(17px * var(--reading-scale, 1)); }
+
+/* 顶栏字号缩放按钮 */
+.font-zoom { display: inline-flex; gap: 2px; align-items: center; }
+.font-zoom .icon-btn {
+  font-family: var(--font); font-size: 12.5px; font-weight: 700;
+  letter-spacing: -.3px; padding: 0 6px; min-width: 30px;
+}

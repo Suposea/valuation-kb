@@ -706,7 +706,32 @@ function init() {
     FULLTEXT.length ? run() : setTimeout(run, 1200);
   }
 
-  $('#menuBtn').addEventListener('click', openSidebar);
+  $('#menuBtn').addEventListener('click', () => {
+    if (window.innerWidth > 900) {
+      const collapsed = document.body.classList.toggle('sidebar-collapsed');
+      try { localStorage.setItem('kb-sidebar-collapsed', collapsed ? '1' : '0'); } catch (e) {}
+    } else {
+      openSidebar();
+    }
+  });
+
+  // 字号缩放
+  let scale = parseFloat(localStorage.getItem('kb-reading-scale') || '1');
+  const applyScale = (v) => {
+    scale = Math.min(1.5, Math.max(0.85, Math.round(v * 100) / 100));
+    document.documentElement.style.setProperty('--reading-scale', scale);
+    localStorage.setItem('kb-reading-scale', String(scale));
+  };
+  applyScale(scale);
+  if ($('#fontPlus')) $('#fontPlus').addEventListener('click', () => applyScale(scale + 0.1));
+  if ($('#fontMinus')) $('#fontMinus').addEventListener('click', () => applyScale(scale - 0.1));
+
+  // 恢复上次的侧栏折叠状态
+  try {
+    if (localStorage.getItem('kb-sidebar-collapsed') === '1' && window.innerWidth > 900) {
+      document.body.classList.add('sidebar-collapsed');
+    }
+  } catch (e) {}
   $('#scrim').addEventListener('click', closeSidebar);
   $('#aiToggle').addEventListener('click', () => toggleAI());
   $('#aiCloseBtn').addEventListener('click', () => toggleAI(false));
