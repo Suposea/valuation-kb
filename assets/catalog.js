@@ -17,6 +17,13 @@ const CATALOG = [
         sub: 'Bond Bootstrapping',
         desc: '由到期收益率推导即期利率曲线',
         tags: ['拔靴', '即期曲线', '到期转即期']
+      },
+      {
+        slug: 'irs/irs-bootstrapping',
+        title: 'IRS 曲线拔靴',
+        sub: 'IRS Bootstrapping',
+        desc: '由 SHIBOR3M 报价推导即期曲线，含日程处理与弦截法',
+        tags: ['拔靴', 'SHIBOR3M', '弦截法', 'IRS']
       }
     ]
   },
@@ -61,13 +68,6 @@ const CATALOG = [
         sub: 'IRS Valuation',
         desc: '两端现金流定价与中心差分计量',
         tags: ['IRS', 'FR007', 'SHIBOR3M', 'DV01']
-      },
-      {
-        slug: 'irs/irs-bootstrapping',
-        title: 'IRS 拔靴',
-        sub: 'IRS Bootstrapping',
-        desc: 'SHIBOR3M 曲线构建、日程处理与弦截法求根',
-        tags: ['IRS', 'SHIBOR3M', '拔靴', '弦截法']
       }
     ]
   },
