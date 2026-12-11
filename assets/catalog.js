@@ -61,6 +61,13 @@ const CATALOG = [
         sub: 'IRS Valuation',
         desc: '两端现金流定价与中心差分计量',
         tags: ['IRS', 'FR007', 'SHIBOR3M', 'DV01']
+      },
+      {
+        slug: 'irs/irs-bootstrapping',
+        title: 'IRS 拔靴',
+        sub: 'IRS Bootstrapping',
+        desc: 'SHIBOR3M 曲线构建、日程处理与弦截法求根',
+        tags: ['IRS', 'SHIBOR3M', '拔靴', '弦截法']
       }
     ]
   },
