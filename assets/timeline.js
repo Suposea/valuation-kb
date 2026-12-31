@@ -14,8 +14,9 @@ const TIMELINES = {
       { label: '1M', sub: '存款单利', kind: 'start' },
       { label: '1Y', sub: '口径换算', kind: 'coupon' },
       { label: '2Y', sub: '解第 1 个零息利率', kind: 'value' },
-      { label: '5Y', sub: '解第 2 个（含插值）', kind: 'value' },
-      { label: '10Y', sub: '逐期推进至最长', kind: 'key' }
+      { label: '3Y', sub: '解第 2 个零息利率', kind: 'value' },
+      { label: '5Y', sub: '解第 3 个（含插值）', kind: 'value' },
+      { label: '10Y', sub: '逐期推进至 17 个期限点', kind: 'key' }
     ],
     foot: '每个期限点上，前期现金流用已求出的即期利率折现，只剩末期未知 → 一步解一个'
   },
@@ -42,7 +43,7 @@ const TIMELINES = {
       { label: '未定盘', sub: '远期预估', kind: 'plain' },
       { label: '到期', sub: '2028-01-03　本金 + 票息', kind: 'key' }
     ],
-    foot: '3M 重设、共 12 个计息期：估值日前的区间用实际定盘利率，之后的区间用远期利率曲线推算'
+    foot: '3M 重设、全存续 12 个计息期，估值日后剩余 6 期：估值日前的区间用实际定盘利率，之后的区间用远期利率曲线推算'
   },
 
   'bond/bond-option': {

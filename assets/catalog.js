@@ -6,6 +6,21 @@
  */
 const CATALOG = [
   {
+    id: 'guide',
+    title: '总纲',
+    en: 'Overview',
+    icon: 'trend',
+    items: [
+      {
+        slug: 'guide/valuation-priority',
+        title: '估值来源与优先级',
+        sub: 'Valuation Source Priority',
+        desc: '取价三级优先级、市场校正与含权债口径总则',
+        tags: ['总纲', '估值优先级', '中债估值', '发行价', '含权债']
+      }
+    ]
+  },
+  {
     id: 'curve',
     title: '曲线构建',
     en: 'Curve Construction',

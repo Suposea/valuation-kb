@@ -143,7 +143,7 @@ function renderHome() {
       <div class="stats">
         <div class="stat"><b>${TOTAL}</b><span>篇方法学文档</span></div>
         <div class="stat"><b>${CATALOG.length}</b><span>个品种分类</span></div>
-        <div class="stat"><b>180</b><span>项验证通过</span></div>
+        <div class="stat"><b>逐篇</b><span>案例复算 · 对照系统输出</span></div>
       </div>
     </div>
     <h2>按分类浏览</h2>
@@ -210,6 +210,16 @@ async function renderDoc(slug) {
     resetAIEmpty();
     window.scrollTo({ top: 0, behavior: 'instant' });
     $('.main').scrollTop = 0;
+
+    // 从搜索结果进入：定位到命中内容所在小节
+    if (window.__pendingSec != null) {
+      const secEl = document.getElementById('sec' + window.__pendingSec);
+      window.__pendingSec = null;
+      if (secEl) {
+        const y = secEl.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
   } catch (e) {
     $('#doc').innerHTML = `<p style="color:var(--accent)">内容加载失败：${e.message}</p>`;
   }
@@ -270,14 +280,35 @@ let FULLTEXT = [];
 
 function mdToPlain(md) {
   return md
-    .replace(/<div[\s\S]*?<\/div>/g, ' ')        // HTML 块（框架图 / 元信息）
-    .replace(/\$\$[\s\S]*?\$\$/g, ' ')           // 独立公式
-    .replace(/\$[^$\n]+\$/g, ' ')                // 行内公式
+    .replace(/<[^>]+>/g, ' ')                     // HTML 标签（框架图 / 案例要素）
+    .replace(/\$\$([\s\S]*?)\$\$/g, ' $1 ')       // 独立公式：保留公式内容
+    .replace(/\$([^$\n]+?)\$/g, ' $1 ')           // 行内公式：保留公式内容
     .replace(/^#{1,6}\s*/gm, ' ')                // 标题符号
     .replace(/[>*`|]/g, ' ')
     .replace(/\\_/g, '_')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/* 按 h2/h3 切分正文：headingIndex 与渲染后 h2/h3 的 sec 序号一一对应，用于搜索命中后定位小节 */
+function splitSections(md) {
+  const sections = [];
+  let buf = [], idx = -1;
+  const flush = () => {
+    if (!buf.length) return;
+    const plain = mdToPlain(buf.join('\n'));
+    if (plain) sections.push({ plain, headingIndex: idx });
+    buf = [];
+  };
+  md.split(/\r?\n/).forEach(line => {
+    if (/^#{2,3}\s+/.test(line)) {
+      flush();
+      idx += 1;
+    }
+    buf.push(line);
+  });
+  flush();
+  return sections;
 }
 
 async function buildFulltext() {
@@ -288,9 +319,9 @@ async function buildFulltext() {
     try {
       const r = await fetch(`content/${it.slug}.md${qs}${sep}t=${Date.now()}`);
       const md = await r.text();
-      out.push({ ...it, plain: mdToPlain(md) });
+      out.push({ ...it, plain: mdToPlain(md), sections: splitSections(md) });
     } catch (e) {
-      out.push({ ...it, plain: '' });
+      out.push({ ...it, plain: '', sections: [] });
     }
   }
   FULLTEXT = out;
@@ -313,12 +344,15 @@ function doSearch(raw) {
     if (!inMeta && pos < 0) continue;
 
     let snippet = it.desc || '';
+    let sec = -1;
     if (pos >= 0) {
       const s = Math.max(0, pos - 36);
       snippet = (s > 0 ? '…' : '') +
         (it.plain || '').slice(s, pos + 90).trim() + '…';
+      const hitSec = (it.sections || []).find(x => x.plain.toLowerCase().includes(lower));
+      if (hitSec) sec = hitSec.headingIndex;
     }
-    hits.push({ ...it, snippet, score: inMeta ? 2 : 1, pos });
+    hits.push({ ...it, snippet, score: inMeta ? 2 : 1, pos, sec });
   }
   hits.sort((a, b) => b.score - a.score || (a.pos - b.pos));
 
@@ -345,7 +379,7 @@ function doSearch(raw) {
     </div>
     <div class="sr-list">
       ${hits.map(i => `
-        <a class="sr-item" href="#/${i.slug}" data-slug="${i.slug}">
+        <a class="sr-item" href="#/${i.slug}" data-slug="${i.slug}" data-sec="${i.sec}">
           <div class="sr-crumb">${i.groupTitle}</div>
           <div class="t">${hl(i.title)}</div>
           <div class="d">${hl(i.snippet)}</div>
@@ -460,7 +494,9 @@ async function askAI(q) {
   $('#aiSend').disabled = true;
 
   const doc = window.__currentDoc;
-  const ctx = doc ? `${doc.meta.title}\n${doc.md.slice(0, 2000)}` : '';
+  const ctx = doc
+    ? `以下是知识库当前文档，请仅依据其中内容回答；文档未覆盖的部分请明确说明。\n\n【${doc.meta.title}】\n${mdToPlain(doc.md)}`
+    : '';
   window.__aiHistory = window.__aiHistory || [];
   window.__aiHistory.push({ role: 'user', content: q });
 
@@ -672,6 +708,8 @@ document.addEventListener('click', (e) => {
   const slug = a.dataset.slug;
   if (!slug) return;
   e.preventDefault();
+  const sec = a.dataset.sec;
+  window.__pendingSec = (sec !== undefined && sec !== '') ? parseInt(sec, 10) : null;
   const target = '#/' + slug;
   if (location.hash === target) {
     renderDoc(slug);           // 已在同一 hash，直接渲染

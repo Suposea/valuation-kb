@@ -1,3 +1,8 @@
+<div class="doc-meta">
+<p>文档口径</p>
+<p>依据：《曲线拔靴_公式与结论-v1.1》 ｜ 数据快照：曲线日期 2026-09-22 ｜ 曲线/环境：债券到期收益率曲线（17 个期限点），ACT/365、年付息 1 次、连续复利</p>
+</div>
+
 <div class="case-box">
 <div class="case-title">案例要素</div>
 <dl class="case-grid"><div><dt>输入曲线</dt><dd>债券到期收益率曲线</dd></div><div><dt>输出曲线</dt><dd>即期（零息）利率曲线</dd></div><div><dt>计息基准</dt><dd>ACT/365</dd></div><div><dt>复利方式</dt><dd>连续复利</dd></div><div><dt>付息方式</dt><dd>年付息 1 次</dd></div><div><dt>示例期限</dt><dd>1M / 2Y / 5Y</dd></div></dl>
@@ -53,7 +58,7 @@ $$
 $$
 
 $$
-\mathrm{ZC}\left( {t}_{i} \right)=\frac{\ln {\mathrm{DF}\left( {t}_{i} \right)}}{{t}_{i}}=\frac{\ln {1+\mathrm{ytm}\times {t}_{i}}}{{t}_{i}}
+\mathrm{ZC}\left( {t}_{i} \right)=-\frac{\ln {\mathrm{DF}\left( {t}_{i} \right)}}{{t}_{i}}=\frac{\ln \left( 1+\mathrm{ytm}\times {t}_{i} \right)}{{t}_{i}}
 $$
 
 ### （二）长端（>1Y）：债券现值 = 债券面值
@@ -71,14 +76,14 @@ $$
 推进到期限 T 时，前 n−1 期的 DF 均已由前面曲线给出，只有最后一期 DF(T) 未知。整理全价方程即得递推式：
 
 $$
-\mathrm{DF}\left( T \right)=\frac{100-\sum\limits_{i=1}^{n-1} {C}_{i}\times \mathrm{DF}\left( {t}_{i} \right)}{100+{C}_{T}}
+\mathrm{DF}\left( T \right)=\frac{100-\sum\limits_{i=1}^{n-1} {C}_{i}\times \mathrm{DF}\left( {t}_{i} \right)}{{C}_{T}}, \quad {C}_{T}=100+{c}_{T}
 $$
 
 $$
 \mathrm{ZC}\left( T \right)=-\frac{\ln {\mathrm{DF}\left( T \right)}}{T}
 $$
 
-由于 DF 与 ZC 为非线性关系，实务中按计息方式（accMmethod）将贴现因子转换为贴现率，并用数值方法迭代求根，使债券现值恰好等于面值。
+本例按上式闭式解出 DF(T)，再由 ZC(T) = −ln DF(T) / T 换算连续复利零息率，无需对 DF 迭代；若系统配置为其他计息或复利方式，则按对应换算关系由 DF 求 ZC。
 
 ### （四）非标准期限：即期利率曲线分段线性
 
@@ -122,6 +127,8 @@ $$
 $$
 
 解得第 2 期贴现因子 0.9751，对应 2Y 即期利率 ZC(2Y) = −ln(0.9751)/2.0027 = 1.258%。
+
+其中末期现金流 101.2692 = 100 + 1.2657 × 366/365：该计息期为 366 天，按 ACT/365 折算，末期票息高于首期属正常口径结果，并非票面利率写错。
 
 ### （三）第三步：5Y —— 含非标准期限插值
 

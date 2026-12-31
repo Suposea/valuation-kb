@@ -1,3 +1,8 @@
+<div class="doc-meta">
+<p>文档口径</p>
+<p>依据：《拔靴计算说明-v1.1》 ｜ 数据快照：曲线日期 2026-07-27 ｜ 曲线/环境：SHIBOR3M 报价（Depo + IRS），1W~10Y 共 12 个节点</p>
+</div>
+
 <div class="case-box">
 <div class="case-title">案例要素</div>
 <dl class="case-grid"><div><dt>输入曲线</dt><dd>SHIBOR3M 报价（Depo + IRS）</dd></div><div><dt>输出曲线</dt><dd>连续复利零息利率曲线</dd></div><div><dt>曲线日期</dt><dd>2026-07-27</dd></div><div><dt>计息基准</dt><dd>IRS 端 A/365F，存款端 A/360</dd></div><div><dt>付息方式</dt><dd>固定端按季付息</dd></div><div><dt>求解方法</dt><dd>弦截法逐节点求根</dd></div><div><dt>期限点</dt><dd>1W / 1M / 3M / 6M / 9M / 1Y / 2Y / 3Y / 4Y / 5Y / 7Y / 10Y</dd></div><div><dt>校验基准</dt><dd>浮息端现值 = 固息端现值</dd></div></dl>

@@ -1,3 +1,8 @@
+<div class="doc-meta">
+<p>文档口径</p>
+<p>依据：《债券估值与 DV01 验证_公式与结论_v1.6》 ｜ 数据快照：估值日 2026-07-27 ｜ 曲线/环境：中债国开债到期收益率曲线（1W~10Y 共 12 个期限点）+ 校正利差 S_d</p>
+</div>
+
 <div class="case-box">
 <div class="case-title">案例要素</div>
 <dl class="case-grid"><div><dt>标的品种</dt><dd>国开债 250203（附息固息）</dd></div><div><dt>票面利率</dt><dd>1.27%</dd></div><div><dt>起息日</dt><dd>2025-01-06</dd></div><div><dt>到期日</dt><dd>2030-01-06</dd></div><div><dt>估值日</dt><dd>2026-07-27</dd></div><div><dt>计息基准</dt><dd>ACT/ACT</dd></div><div><dt>付息频率</dt><dd>每年一次</dd></div><div><dt>价格来源</dt><dd>中债估值（市场价格校正）</dd></div></dl>
@@ -114,16 +119,16 @@ $$
 「仅曲线第 k 个期限点 ±1bp、其他期限点保持不变」引起的估值变化：
 
 $$
-{{\mathrm{DV01}}_{kr}}_{k}=\frac{\left[ \mathrm{NPV}\left( {r}_{d}(k+1bp) \right)-\mathrm{NPV}\left( {r}_{d}(k-1bp) \right) \right]}{2}
+{\mathrm{DV01}}_{\mathrm{par},k}=\frac{\left[ \mathrm{NPV}\left( {r}_{d}(k+1bp) \right)-\mathrm{NPV}\left( {r}_{d}(k-1bp) \right) \right]}{2}
 $$
 
-本例 10 个期限点（1W / 1M / 3M / 6M / 9M / 1Y / 2Y / 3Y / 4Y / 5Y）逐点 ±1bp：
+本例 10 个期限点（1W / 1M / 3M / 6M / 9M / 1Y / 2Y / 3Y / 4Y / 5Y）逐点 ±1bp（基准曲线共 12 个期限点，未列示的 7Y、10Y 期限点位于本券最后现金流日 2030-01-06 之后，对估值无影响）：
 
 - 1W / 1M 段 ≈ 0：现金流日不落入该期限点，不受影响；
 - 3M 段 −0.0026：受 2027/2028 付息日所在区间影响；
 - 3Y / 4Y 段 −0.0188 / −0.0149：受 2030-01-06 大额还本付息影响，绝对值最大；
 - 5Y 段 ≈ 0：最后现金流日 2030-01-06 不落入 5Y 节点，不受影响。
-加总性质： 10 个 key rate DV01 加总 ≈ −0.0362 ≈ 总 DV01-PAR（重拔靴存在小残差）
+加总性质：本例 10 个 key rate DV01 加总 −0.0362，与总 DV01-PAR −0.0362 数值一致；但 Par 口径下逐点扰动会经重拔靴产生交叉项，两者理论上不保证相等，差额属重拔靴二阶项而非计算误差（同 IRS 估值篇第四节口径）。
 
 ## 常见误区
 
