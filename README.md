@@ -6,7 +6,8 @@
 
 ```
 总纲      Overview
-   └─ 估值来源与优先级    Valuation Source Priority
+   ├─ 估值来源与优先级    Valuation Source Priority
+   └─ 验证台账            Verification Ledger
 曲线构建  Curve Construction
    ├─ 债券曲线拔靴        Bond Bootstrapping
    └─ IRS 曲线拔靴        IRS Bootstrapping

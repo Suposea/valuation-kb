@@ -143,7 +143,7 @@ function renderHome() {
       <div class="stats">
         <div class="stat"><b>${TOTAL}</b><span>篇方法学文档</span></div>
         <div class="stat"><b>${CATALOG.length}</b><span>个品种分类</span></div>
-        <div class="stat"><b>逐篇</b><span>案例复算 · 对照系统输出</span></div>
+        <div class="stat"><b>${typeof VERIFICATION_TOTAL === 'number' ? VERIFICATION_TOTAL : '逐篇'}</b><span>${typeof VERIFICATION_TOTAL === 'number' ? '项验证通过' : '案例复算 · 对照系统输出'}</span></div>
       </div>
     </div>
     <h2>按分类浏览</h2>

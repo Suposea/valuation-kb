@@ -17,6 +17,13 @@ const CATALOG = [
         sub: 'Valuation Source Priority',
         desc: '取价三级优先级、市场校正与含权债口径总则',
         tags: ['总纲', '估值优先级', '中债估值', '发行价', '含权债']
+      },
+      {
+        slug: 'guide/verification-ledger',
+        title: '验证台账',
+        sub: 'Verification Ledger',
+        desc: '8 篇文档验证项汇总、最大绝对差异与数据快照',
+        tags: ['验证台账', '验证项', '最大差异', '数据快照']
       }
     ]
   },
